@@ -1044,6 +1044,36 @@ select option{background:white;}
 .mat-note{font-size:11px;color:#757c7d;margin:12px 0 0;line-height:1.5;}
 #mat-error{font-size:12px;color:#a33;min-height:18px;margin-top:8px;}
 .mat-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
+.toast{top:20px;bottom:auto;z-index:3000;display:flex;align-items:center;gap:10px;max-width:min(440px,92vw);width:max-content;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.35;background:#fff;color:#2c3435;border:1px solid #d9e0e0;border-left:5px solid #3b675c;box-shadow:0 10px 30px rgba(20,30,30,.18);pointer-events:none;transform:translateX(-50%) translateY(-10px);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast-ico{font-size:22px;color:#3b675c;flex-shrink:0;}
+.toast.success{background:#eef7f3;}
+.toast.error{background:#fdf0ef;border-left-color:#c0392b;}.toast.error .toast-ico{color:#c0392b;}
+.toast.warning{background:#fff7e8;border-left-color:#d98a00;}.toast.warning .toast-ico{color:#b57300;}
+.toast.loading .toast-ico{animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+button.is-busy{opacity:.8;cursor:progress;}
+button.is-busy::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;}
+.login-enter-btn.is-busy:disabled{background:#3b675c;cursor:progress;}
+.login-alert{padding:10px 12px;border-radius:10px;background:#eef4f7;border:1px solid #cddde6;color:#37546f;text-align:left;}
+.login-alert.error{background:#fdf0ef;border-color:#f1c4c0;color:#9b2c20;}
+.login-alert.warning{background:#fff7e8;border-color:#f0d9a8;color:#7a5200;}
+.login-alert.success{background:#eef7f3;border-color:#bfded2;color:#2f5b50;}
+.spinner{width:22px;height:22px;border:3px solid #cfe0db;border-top-color:#3b675c;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+.loading-block{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:40px 16px;font-size:14px;color:#596061;}
+.on-dot{width:8px;height:8px;border-radius:50%;background:#2e9e6b;margin-left:auto;flex-shrink:0;box-shadow:0 0 0 3px rgba(46,158,107,.18);}
+.mat-progress{display:flex;align-items:center;gap:10px;font-size:12px;color:#596061;padding:0 0 12px;}
+.mat-bar{flex:1;height:6px;border-radius:9999px;background:#e8eeee;overflow:hidden;}.mat-bar div{height:100%;background:#3b675c;transition:width .3s;}
+.mat-check{display:flex;flex-direction:column;align-items:center;gap:2px;width:46px;flex-shrink:0;cursor:pointer;font-size:10px;font-weight:700;color:#757c7d;}
+.mat-check input{width:20px;height:20px;accent-color:#3b675c;cursor:pointer;margin:0;}
+.mat-item.done{background:#f4faf7;}.mat-item.done .mat-check{color:#2f5b50;}
+.mat-status{font-size:11px;color:#2f5b50;font-weight:600;margin-top:3px;}
+@media (prefers-reduced-motion:reduce){.spinner,.toast.loading .toast-ico,button.is-busy::before{animation-duration:2.4s;}}
+@media (max-width:600px){.mat-item{flex-wrap:wrap;}.mat-actions{width:100%;justify-content:flex-end;}}
+.coach-fab{position:fixed;right:20px;bottom:20px;z-index:150;display:none;align-items:center;gap:8px;padding:12px 18px;border-radius:9999px;background:#1f7a4d;color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(20,60,40,.28);font-family:var(--font);}
+.coach-fab:hover{background:#196440;}
+.coach-fab svg{width:20px;height:20px;flex-shrink:0;}
+@media (max-width:768px){.coach-fab{right:14px;bottom:96px;padding:12px;}.coach-fab span{display:none;}}
 </style>
 </head>
 <body>
@@ -1291,7 +1321,7 @@ select option{background:white;}
       <div class="attach-list" id="card-attach-list"></div>
       <label class="attach-upload-btn">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.75.75 0 01.75.75v5.5h5.5a.75.75 0 010 1.5h-5.5v5.5a.75.75 0 01-1.5 0v-5.5H1.75a.75.75 0 010-1.5h5.5V1.75A.75.75 0 018 1z"/></svg>
-        Anexar arquivo (máx 2MB)
+        Anexar arquivo (máx 700 KB)
         <input type="file" id="card-attach-input" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip,.rar" onchange="handleCardAttach(this)"/>
       </label>
     </div>
@@ -1524,6 +1554,10 @@ select option{background:white;}
     </div>
   </div>
 </div>
+<a class="coach-fab" id="coach-fab" href="https://wa.me/5511932542360?text=Ol%C3%A1!%20Sou%20participante%20do%20Planeja%20e%20gostaria%20de%20falar%20com%20meu%20coach." target="_blank" rel="noopener noreferrer" aria-label="Fale com seu coach pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  <span>Fale com seu coach</span>
+</a>
 <div class="toast" id="toast"></div>
 
 <!-- FIREBASE SDK -->
@@ -1586,6 +1620,8 @@ let shareDraft = [];
 let nextId = Date.now();
 
 let gAccessToken = null;
+let gJustConnected = false;
+let boardLoading = false, materialsLoading = false;
 let gClientId = localStorage.getItem('gcal_client_id') || '229656353785-knc15o66320hif380ifv2r1ia13jnv5s.apps.googleusercontent.com';
 
 const today = new Date(); today.setHours(0,0,0,0);
@@ -1606,7 +1642,33 @@ function hexDarken(hex){const r=Math.max(0,parseInt(hex.slice(1,3),16)-60),g=Mat
 function memberPhoto(name){const p=memberProfiles.find(x=>x.name.toLowerCase()===name.toLowerCase());return p?.photo||null;}
 function memberEmail(name){const p=memberProfiles.find(x=>x.name.toLowerCase()===name.toLowerCase());return p?.email||null;}
 
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+let toastTimer=null;
+const TOAST_ICONS={success:'check_circle',error:'error',warning:'warning',loading:'progress_activity'};
+function toastKind(msg){
+  if(/^(salvando|enviando|carregando)/i.test(msg)) return 'loading';
+  if(/^erro|não foi possível/i.test(msg)) return 'error';
+  if(/passa de|passou|defina|digite|adicione um|há nome|limite|grande demais|indisponível|não disponível|salve o|salvo localmente|definidos nas regras|muito longo/i.test(msg)) return 'warning';
+  return 'success';
+}
+function showToast(msg,kind){
+  const t=document.getElementById('toast'); kind=kind||toastKind(msg);
+  t.className='toast '+kind; t.setAttribute('role',kind==='error'?'alert':'status');
+  t.innerHTML='<span class="material-symbols-outlined toast-ico">'+TOAST_ICONS[kind]+'</span><span></span>';
+  t.lastChild.textContent=String(msg).replace(/^✓\s*/,'');
+  void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),kind==='success'?4000:kind==='loading'?15000:6500);
+}
+function busyButton(btn,on){ if(!btn) return; btn.disabled=on; btn.classList.toggle('is-busy',on); btn.setAttribute('aria-busy',on); }
+// enquanto uma ação salva, o botão mostra o indicador e não aceita segundo clique
+function withBusy(fn){
+  return async function(...args){
+    const ev=window.event, btn=ev&&ev.type==='click'&&ev.target.closest?ev.target.closest('button'):null;
+    if(btn&&btn.disabled) return;
+    busyButton(btn,true);
+    try{ return await fn.apply(this,args); } finally{ busyButton(btn,false); }
+  };
+}
 function setSyncDot(state){const d=document.getElementById('sync-dot');d.className='sync-dot'+(state==='syncing'?' syncing':state==='error'?' error':'');}
 
 // Para quem não é administrador, outros perfis não aparecem em lugar nenhum da tela.
@@ -1818,21 +1880,23 @@ function openBoard(id){
       }
     }
   });
+  boardLoading=true; materialsLoading=true; cards=[]; materials=[];
   // Listen to cards subcollection
   const cardsUnsub = onSnapshot(collection(db,'boards',id,'cards'),(snap)=>{
     cards=snap.docs.filter(d=>okId(d.id)).map(d=>cleanCard({...d.data(),id:d.id}));
+    boardLoading=false;
     if(document.getElementById('active-board-area').style.display!=='none'){
       renderStats();
       renderBoard();
       if(currentView==='timeline') renderTimeline();
     }
-  });
-  materials=[]; materialsError=false;
+  },(e)=>{ console.warn('cards',e); boardLoading=false; renderBoard(); showToast('Não foi possível carregar o quadro. Verifique a internet.'); });
+  materialsError=false;
   const matUnsub = onSnapshot(collection(db,'boards',id,'materials'),(snap)=>{
     materials=snap.docs.filter(d=>okId(d.id)).map(d=>{const m=d.data();return {...m,id:d.id,title:String(m.title||''),author:String(m.author||''),file:m.file?cleanFile(m.file):null};})
       .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    materialsError=false; renderMaterials();
-  },(e)=>{ console.warn('materials',e); materialsError=true; renderMaterials(); });
+    materialsError=false; materialsLoading=false; renderMaterials();
+  },(e)=>{ console.warn('materials',e); materialsLoading=false; materialsError=true; renderMaterials(); });
   // Combined unsubscribe
   boardUnsubscribe = ()=>{ boardDocUnsub(); cardsUnsub(); matUnsub(); };
   document.getElementById('board-list-wrap').style.display='none';
@@ -1924,7 +1988,8 @@ async function saveCard_db(card){
       await grantBoardAccessToMembers(currentBoardId, cardMembers);
     }
     setSyncDot('ok');
-  }catch(e){setSyncDot('error');console.error(e);}
+    return true;
+  }catch(e){setSyncDot('error');console.error(e);showToast('Não foi possível salvar. Verifique a internet e tente de novo.');return false;}
 }
 
 async function grantBoardAccessToMembers(boardId, memberNames){
@@ -1958,7 +2023,12 @@ async function deleteCard_db(id){
 }
 
 // ── RENDER: BOARD LIST ──
+function updateCoachButton(){
+  const b=document.getElementById('coach-fab');
+  if(b) b.style.display = (currentUser && !isAdminSession && sharedBoards.length) ? 'inline-flex' : 'none';
+}
 function renderBoardList(){
+  updateCoachButton();
   const boards=boardView==='mine'?myBoards:sharedBoards;
   // Board list page identity header
   const headerEl = document.getElementById('board-list-header');
@@ -2087,6 +2157,7 @@ function addWork(){
 function renderBoard(){
   const f=activeTab==='all'?cards:cards.filter(c=>c.work===activeTab);
   const board=document.getElementById('board');
+  if(boardLoading){ board.innerHTML='<div class="loading-block" role="status"><span class="spinner"></span>Carregando o quadro…</div>'; return; }
   board.innerHTML=cols.map((col,ci)=>{
     const cc=f.filter(c=>c.col===col.id);
     return `<div class="col" id="col-${col.id}" data-col-id="${col.id}" data-col-idx="${ci}"
@@ -2304,7 +2375,7 @@ async function saveCard(){
     updatedAt:Date.now()
   };
   if(tooBig(data)){ showToast('Este cartão ficou grande demais. Remova um anexo ou use a aba Materiais.'); return; }
-  await saveCard_db(data);
+  if((await saveCard_db(data))===false) return;
   closeModal();
   showToast(editingId?'Tarefa atualizada!':'Tarefa adicionada!');
 }
@@ -2459,6 +2530,7 @@ function gcalLogin(){
 
 // ── GOOGLE CALENDAR ──
 function updateGcalBadge(){
+  if(!gAccessToken) document.querySelector('.on-dot')?.remove();
   const dot=document.getElementById('gcal-dot'),lbl=document.getElementById('gcal-label');
   if(!dot||!lbl) return;
   if(gAccessToken){dot.classList.remove('off');lbl.textContent='Cal: conectado';}
@@ -2699,23 +2771,25 @@ function openBoardModal(){document.getElementById('bm-name').value='';document.g
 function closeBoardModal(){document.getElementById('board-modal-overlay').classList.remove('open');}
 
 // ── LOGIN ──
-function loginMsg(t){const el=document.getElementById('login-msg');if(el)el.textContent=t;}
+function loginMsg(t,kind='info'){const el=document.getElementById('login-msg');if(!el)return;el.textContent=t;el.className=t?'login-alert '+kind:'';}
+function loginBusy(on,label){const b=document.getElementById('login-enter-btn');if(!b)return;if(!b.dataset.label)b.dataset.label=b.innerHTML;busyButton(b,on);b.innerHTML=on?label:b.dataset.label;}
 async function doLogin(e){
   if(e) e.preventDefault();
   const email=document.getElementById('login-email').value.trim().toLowerCase();
   const password=document.getElementById('login-password').value;
-  if(!email||!password){loginMsg('Preencha e-mail e senha.');return;}
-  loginMsg('Entrando...');
+  if(!email||!password){loginMsg('Preencha e-mail e senha.','warning');return;}
+  loginMsg(''); loginBusy(true,'Entrando…');
   try{
     await setPersistence(auth,browserSessionPersistence);
     await signInWithEmailAndPassword(auth,email,password);
-  }catch(err){console.warn(err.code);loginMsg('Não foi possível entrar. Confira e-mail e senha.');}
+  }catch(err){console.warn(err.code);loginBusy(false);loginMsg('Não foi possível entrar. Confira e-mail e senha.','error');}
 }
 async function resetPassword(){
   const email=document.getElementById('login-email').value.trim().toLowerCase();
-  if(!email){loginMsg('Digite seu e-mail e clique de novo.');return;}
+  if(!email){loginMsg('Digite seu e-mail e clique de novo.','warning');return;}
+  loginMsg('Enviando o link…','info');
   try{ await sendPasswordResetEmail(auth,email); }catch(err){console.warn(err.code);}
-  loginMsg('Se o e-mail estiver cadastrado, você receberá um link. Veja também o spam.');
+  loginMsg('Se o e-mail estiver cadastrado, você receberá um link. Veja também o spam.','success');
 }
 // Descobre o perfil da pessoa autenticada. Só administradores conseguem ler app_config (regras do banco).
 async function loadSession(user){
@@ -2811,22 +2885,27 @@ async function setupFirstCoachee(){
   await setDoc(flag,{done:true});
 }
 async function enterApp(user){
-  loginMsg('Carregando...');
+  loginMsg(''); loginBusy(true,'Carregando seus quadros…');
   try{
     if(!(await loadSession(user))){
       await signOut(auth);
-      loginMsg('Este acesso ainda não foi liberado. Fale com a equipe Prosa.');
+      loginBusy(false); loginMsg('Este acesso ainda não foi liberado. Fale com a equipe Prosa.','warning');
       return;
     }
-  }catch(e){console.error(e);await signOut(auth);loginMsg('Erro ao carregar. Tente novamente.');return;}
+  }catch(e){console.error(e);await signOut(auth);loginBusy(false);loginMsg('Erro ao carregar. Tente novamente.','error');return;}
   if(isAdminSession){ try{ await setupFirstCoachee(); }catch(e){ console.error(e); showToast('Não foi possível criar o quadro do Deivison.'); } }
   loginMsg('');
   document.getElementById('login-password').value='';
   updateHeaderUser();
-  document.getElementById('login-screen').classList.remove('active');
   renderSidebar();
-  await loadBoards();
-  await switchBoardView(!isAdminSession && !myBoards.length && sharedBoards.length ? 'shared' : 'mine');
+  try{
+    await loadBoards();
+    await switchBoardView(!isAdminSession && !myBoards.length && sharedBoards.length ? 'shared' : 'mine');
+  } finally {
+    loginBusy(false);
+    document.getElementById('login-screen').classList.remove('active');
+  }
+  if(gJustConnected){ gJustConnected=false; showToast('Google Agenda conectado! Agora use o ícone de calendário nos cartões.'); }
 }
 function updateHeaderUser(){
   if(!currentUser)return;
@@ -2873,7 +2952,7 @@ document.getElementById('chat-input').addEventListener('keydown',e=>{
   if(hash&&hash.includes('access_token')){
     const params=new URLSearchParams(hash.slice(1));
     const token=params.get('access_token');
-    if(token){gAccessToken=token;history.replaceState(null,'',window.location.pathname);setTimeout(()=>showToast('Google conectado! Calendar + Gmail prontos.'),600);}
+    if(token){gAccessToken=token;history.replaceState(null,'',window.location.pathname);gJustConnected=true;}
   }
 })();
 
@@ -3761,7 +3840,7 @@ function renderSidebar(){
 
     html += `<button class="sidebar-item ${isActive?'active':''}" style="${style}" onclick="${item.action}();updateSidebarActive();" title="${item.label}">
       <div class="sidebar-icon">${item.icon}</div>
-      <span class="sidebar-label">${item.label}</span>
+      <span class="sidebar-label">${item.label}</span>${item.id==='gcal'&&gAccessToken?'<span class="on-dot" title="Conectado"></span>':''}
     </button>`;
   });
 
@@ -4283,18 +4362,26 @@ function renderMaterials(){
   document.getElementById('mat-visibility').textContent = isAdminSession
     ? 'Visível para quem tem acesso a este quadro.'
     : (board?.type==='shared' ? 'Visível para você e para a Equipe Prosa.' : 'Este quadro não aparece para outras pessoas.');
+  if(materialsLoading){ el.innerHTML='<div class="loading-block" role="status"><span class="spinner"></span>Carregando materiais…</div>'; return; }
   if(materialsError){ el.innerHTML='<div class="mat-empty">Não foi possível carregar os materiais. Fale com a Equipe Prosa.</div>'; return; }
   if(!materials.length){ el.innerHTML='<div class="mat-empty">Nada por aqui ainda. Use “Adicionar” para enviar um arquivo ou colar um link.</div>'; return; }
-  el.innerHTML=materials.map(m=>{
+  const doneCount=materials.filter(m=>m.done?.[currentUser]).length;
+  const progress=`<div class="mat-progress"><div class="mat-bar"><div style="width:${Math.round(doneCount/materials.length*100)}%"></div></div><span>${doneCount} de ${materials.length} marcados por você</span></div>`;
+  el.innerHTML=progress+materials.map(m=>{
+    const mine=!!m.done?.[currentUser], got=m.opened?.[currentUser];
+    const day=t=>new Date(t).toLocaleDateString('pt-BR');
+    const others=Object.entries(m.done||{}).filter(([n,t])=>t&&n!==currentUser).map(([n,t])=>`Feito ${canSee(n)?'por '+esc(n):'pela '+COACH_LABEL} em ${day(t)}`);
+    const status=[got?(m.file?'Baixado':'Aberto')+' por você em '+day(got):'',...others].filter(Boolean).join(' · ');
     const url=m.url?safeUrl(m.url):'';
     const when=m.createdAt?new Date(m.createdAt).toLocaleDateString('pt-BR'):'';
     const detail=m.file?esc(m.file.name)+' · '+fmtSize(m.file.size):(url?'Link · '+esc(new URL(url).hostname):'');
-    const open=m.file?`<button class="mat-btn" onclick="downloadMaterial('${m.id}')">Baixar</button>`
-      :(url?`<a class="mat-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir</a>`:'');
+    const open=m.file?`<button class="mat-btn" onclick="downloadMaterial('${m.id}')">${got?'Baixar de novo':'Baixar'}</button>`
+      :(url?`<a class="mat-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="markOpened('${m.id}')">Abrir</a>`:'');
     const del=(isAdminSession||m.author===currentUser)?`<button class="mat-btn mat-del" onclick="deleteMaterial('${m.id}')">Excluir</button>`:'';
-    return `<div class="mat-item">
+    return `<div class="mat-item ${mine?'done':''}">
+      <label class="mat-check" title="${mine?'Desmarcar':'Marcar como feito'}"><input type="checkbox" ${mine?'checked':''} onchange="toggleMaterialDone('${m.id}',this.checked)"/><span>${mine?'Feito':'Marcar'}</span></label>
       <span class="mat-kind ${m.kind==='relatorio'?'rel':''}">${m.kind==='relatorio'?'Relatório':'Material'}</span>
-      <div class="mat-info"><div class="mat-title">${esc(m.title)}</div><div class="mat-meta">${detail}</div><div class="mat-meta">${esc(shownName(m.author))} · ${when}</div></div>
+      <div class="mat-info"><div class="mat-title">${esc(m.title)}</div><div class="mat-meta">${detail}</div><div class="mat-meta">${esc(shownName(m.author))} · ${when}</div>${status?`<div class="mat-status">${status}</div>`:''}</div>
       <div class="mat-actions">${open}${del}</div>
     </div>`;
   }).join('');
@@ -4319,21 +4406,31 @@ async function saveMaterial(){
   if(file && rawUrl) return err('Envie o arquivo ou o link, um de cada vez.');
   if(file && file.size>MAX_FILE_SIZE) return err('O arquivo passa de 700 KB. Guarde em um Drive e cole o link.');
   if(rawUrl && !safeUrl(rawUrl)) return err('O link precisa começar com https://');
-  const btn=document.getElementById('mat-save'); btn.disabled=true; err('Salvando...');
+  err(''); showToast('Salvando…');
   try{
     const id=String(Date.now());
     const data={id,title,kind,author:currentUser,createdAt:Date.now(),url:file?'':safeUrl(rawUrl),
       file:file?{name:file.name,type:file.type||'application/octet-stream',size:file.size,data:await fileToBase64(file)}:null};
-    if(tooBig(data)) return err('O arquivo é grande demais. Use um link.');
+    if(tooBig(data)){ showToast('O arquivo é grande demais. Use um link.'); return err('O arquivo é grande demais. Use um link.'); }
     await setDoc(doc(db,'boards',currentBoardId,'materials',id),data);
-    closeMaterialModal(); showToast('Adicionado!');
-  }catch(e){ console.error(e); err('Não foi possível salvar. Tente novamente.'); }
-  finally{ btn.disabled=false; }
+    closeMaterialModal(); showToast('Material adicionado!');
+  }catch(e){ console.error(e); err('Não foi possível salvar. Tente novamente.'); showToast('Não foi possível salvar.'); }
 }
 
 function downloadMaterial(id){
   const m=materials.find(x=>x.id===id); if(!m?.file?.data) return showToast('Arquivo indisponível.');
   const a=document.createElement('a'); a.href=m.file.data; a.download=m.file.name; document.body.appendChild(a); a.click(); a.remove();
+  markOpened(id); showToast('Download iniciado.');
+}
+
+async function markMaterial(id,field,value){
+  try{ await updateDoc(doc(db,'boards',currentBoardId,'materials',id),{[field+'.'+currentUser]:value}); return true; }
+  catch(e){ console.error(e); return false; }
+}
+function markOpened(id){ markMaterial(id,'opened',Date.now()); }
+async function toggleMaterialDone(id,checked){
+  if(await markMaterial(id,'done',checked?Date.now():0)) showToast(checked?'Marcado como feito.':'Marcação removida.');
+  else { showToast('Não foi possível marcar. Tente de novo.'); renderMaterials(); }
 }
 
 async function deleteMaterial(id){
@@ -4512,7 +4609,7 @@ function stopDragScroll(){
 }
 
 // ── EXPOSE GLOBALS (needed for inline onclick) ──
-Object.assign(window,{openMaterialModal,closeMaterialModal,saveMaterial,downloadMaterial,deleteMaterial,
+Object.assign(window,{openMaterialModal,closeMaterialModal,toggleMaterialDone,markOpened,saveMaterial,downloadMaterial,deleteMaterial,
   pickCardColor,
   updateBottomNav,
   isAppAdmin, setAppAdmins, toggleAdminStatus, initAdminsIfEmpty,
@@ -4547,6 +4644,7 @@ Object.assign(window,{openMaterialModal,closeMaterialModal,saveMaterial,download
   onCardDragStart,onCardDragEnd,onColDragOver,onColDrop,onColDragStart,onColDragEnd,
   renameCol,deleteCol,addCol,
 });
+['saveCard', 'createBoard', 'saveSharing', 'saveSettings', 'saveTodos', 'sendChatMsg', 'saveMemberProfiles', 'saveMaterial'].forEach(n=>{ window[n]=withBusy(window[n]); });
 
 
 // ── CUSTOMIZE / BOARD APPEARANCE ──
