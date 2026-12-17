@@ -1023,6 +1023,27 @@ select option{background:white;}
 .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
 /* Material Icons inline fix */
 .material-symbols-outlined { vertical-align: middle; }
+#materials-outer{position:relative;z-index:1;padding:16px;overflow-y:auto;height:calc(100dvh - 160px);}
+.mat-panel{max-width:820px;margin:0 auto;background:#fff;border-radius:16px;padding:20px 22px 90px;}
+.mat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;}
+.mat-head h2{font-size:18px;color:#2c3435;margin:0;}.mat-head p{font-size:12px;color:#596061;margin:4px 0 0;}
+.mat-add{background:#3b675c;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer;font-family:var(--font);white-space:nowrap;}
+.mat-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #eaefef;}
+.mat-kind{font-size:10px;font-weight:700;text-transform:uppercase;border-radius:9999px;padding:3px 9px;background:#e3efec;color:#2f5b50;flex-shrink:0;}
+.mat-kind.rel{background:#cde5ff;color:#37546f;}
+.mat-info{flex:1;min-width:0;}.mat-title{font-size:14px;font-weight:600;color:#2c3435;overflow-wrap:anywhere;}
+.mat-meta{font-size:11px;color:#757c7d;margin-top:2px;overflow-wrap:anywhere;}
+.mat-actions{display:flex;gap:6px;flex-shrink:0;}
+.mat-btn{border:1px solid #d9e0e0;background:#fff;color:#3b675c;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;font-family:var(--font);}
+.mat-del{color:#a33;}
+.mat-empty{font-size:13px;color:#757c7d;padding:24px 0;border-top:1px solid #eaefef;}
+.mat-modal{margin:auto;background:#fff;color:#2c3435;border-radius:16px;padding:22px;width:min(420px,92vw);max-height:90dvh;overflow-y:auto;}
+.mat-modal h3{margin:0 0 12px;font-size:16px;color:#2c3435;}
+.mat-modal label{display:block;font-size:11px;font-weight:700;color:#596061;margin:10px 0 4px;}
+.mat-modal input,.mat-modal select{width:100%;box-sizing:border-box;border:1px solid #d9e0e0;border-radius:8px;padding:8px 10px;font-size:13px;font-family:var(--font);background:#fff;color:#2c3435;}
+.mat-note{font-size:11px;color:#757c7d;margin:12px 0 0;line-height:1.5;}
+#mat-error{font-size:12px;color:#a33;min-height:18px;margin-top:8px;}
+.mat-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -1041,7 +1062,7 @@ select option{background:white;}
     <img src="data:image/png;base64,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" width="88" height="88" style="object-fit:contain;flex-shrink:0;"/>
     <div style="text-align:center;">
       <div style="font-family:'Inter',sans-serif;font-size:1.75rem;font-weight:800;color:#2c3435;letter-spacing:-0.04em;line-height:1.1;">Planeja</div>
-      <div style="font-size:0.625rem;font-weight:600;color:#acb3b4;letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Carreira &amp; Prosa Company</div>
+      <div style="font-size:0.625rem;font-weight:600;color:#acb3b4;letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Prosa Educação Corporativa</div>
     </div>
     <div class="loading-spinner" style="margin-top:4px;"></div>
   </div>
@@ -1100,7 +1121,7 @@ select option{background:white;}
       </form>
       <div style="margin-top:2rem;display:flex;justify-content:center;gap:24px;">
         <span style="font-size:10px;font-weight:700;color:#757c7d;letter-spacing:0.1em;text-transform:uppercase;">Planeja v3.0</span>
-        <span style="font-size:10px;font-weight:700;color:#acb3b4;letter-spacing:0.1em;text-transform:uppercase;">Carreira &amp; Prosa Company</span>
+        <span style="font-size:10px;font-weight:700;color:#acb3b4;letter-spacing:0.1em;text-transform:uppercase;">Prosa Educação Corporativa</span>
       </div>
     </div>
   </div>
@@ -1172,6 +1193,7 @@ select option{background:white;}
         <span id="board-type-badge" style="padding:3px 12px;border-radius:9999px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#e5f4c9;color:#505d3c;flex-shrink:0;"></span>
       </div>
       <div id="board-members-bar" style="display:flex;align-items:center;gap:4px;flex-shrink:0;"></div>
+      <span id="coach-seal" style="display:none;align-items:center;gap:5px;padding:4px 10px;border-radius:9999px;background:#e3efec;color:#2f5b50;font-size:11px;font-weight:600;white-space:nowrap;"><span class="material-symbols-outlined" style="font-size:14px;">visibility</span>Acompanhado por: Equipe Prosa</span>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:10px;padding:4px 12px 0;flex-wrap:wrap;">
@@ -1185,6 +1207,9 @@ select option{background:white;}
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 3h12M1 7h8M1 11h10"/><circle cx="11" cy="3" r="1.5" fill="currentColor"/><circle cx="9" cy="7" r="1.5" fill="currentColor"/><circle cx="11" cy="11" r="1.5" fill="currentColor"/></svg>
       Timeline
     </button>
+    <button class="view-btn" id="vbtn-materials" onclick="setView('materials')">
+      <span class="material-symbols-outlined" style="font-size:14px;">folder_open</span> Materiais
+    </button>
   </div>
   <button class="customize-btn" id="customize-btn" onclick="toggleCustomize()" style="display:none;">
     <span class="material-symbols-outlined" style="font-size:15px;">palette</span>
@@ -1193,6 +1218,15 @@ select option{background:white;}
 </div>
   <div class="board-search-wrap" id="board-search-wrap" style="display:none;padding:8px 20px 0;"><input class="board-search-input" id="board-search" placeholder="Buscar por título, label ou membro…" oninput="onSearch(this.value)"/><svg class="board-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 1a5.5 5.5 0 104.035 9.243l3.11 3.111a.75.75 0 101.06-1.06l-3.11-3.112A5.5 5.5 0 006.5 1zm-4 5.5a4 4 0 118 0 4 4 0 01-8 0z"/></svg><button class="board-search-clear" id="board-search-clear" onclick="clearSearch()">×</button></div><div class="stats" id="stats"></div>
   <div class="board-wrap" id="board-wrap"><div class="board" id="board"></div></div>
+<div id="materials-outer" style="display:none;">
+  <div class="mat-panel">
+    <div class="mat-head">
+      <div><h2>Materiais e relatórios</h2><p id="mat-visibility"></p></div>
+      <button class="mat-add" onclick="openMaterialModal()">+ Adicionar</button>
+    </div>
+    <div id="materials-list"></div>
+  </div>
+</div>
 <div id="timeline-outer" style="display:none;flex-direction:column;position:relative;z-index:1;height:calc(100dvh - 110px);"><div class="filter-chips-bar" id="filter-chips-bar"></div><div class="tl-layout" style="display:flex;flex-direction:column;flex:1;min-height:0;">
   <div style="display:flex;flex:1;min-height:0;overflow:hidden;width:100%;">
     <div class="filter-panel" id="filter-panel" style="display:none;"></div>
@@ -1297,7 +1331,7 @@ select option{background:white;}
     <div class="field">
       <label>Tipo</label>
       <select id="bm-type">
-        <option value="private">Privado — só eu vejo</option>
+        <option value="private">Privado — não aparece para outras pessoas</option>
         <option value="shared">Compartilhado — outros podem ver</option>
       </select>
     </div>
@@ -1309,6 +1343,19 @@ select option{background:white;}
 </div>
 
 <!-- Modal: compartilhar board -->
+<div class="overlay" id="material-overlay">
+  <div class="modal mat-modal">
+    <h3>Adicionar material ou relatório</h3>
+    <label for="mat-title">Título</label><input type="text" id="mat-title" maxlength="120"/>
+    <label for="mat-kind">Tipo</label><select id="mat-kind"><option value="material">Material</option><option value="relatorio">Relatório</option></select>
+    <label for="mat-file">Arquivo (até 700 KB)</label><input type="file" id="mat-file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"/>
+    <label for="mat-url">Ou um link (para arquivos maiores)</label><input type="url" id="mat-url" placeholder="https://"/>
+    <p class="mat-note">Não envie dados de outras pessoas, informações de saúde ou documentos confidenciais da sua empresa.</p>
+    <div id="mat-error" role="alert"></div>
+    <div class="mat-modal-actions"><button class="mat-btn" onclick="closeMaterialModal()">Cancelar</button><button class="mat-add" id="mat-save" onclick="saveMaterial()">Salvar</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="share-overlay">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -1563,6 +1610,30 @@ function showToast(msg){const t=document.getElementById('toast');t.textContent=m
 function setSyncDot(state){const d=document.getElementById('sync-dot');d.className='sync-dot'+(state==='syncing'?' syncing':state==='error'?' error':'');}
 
 // Para quem não é administrador, outros perfis não aparecem em lugar nenhum da tela.
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const okId = v => /^[\w-]+$/.test(String(v ?? ''));
+const okColor = v => /^#[0-9a-fA-F]{3,8}$/.test(String(v ?? ''));
+const safeData = v => /^data:[\w.+\/-]+(;[\w=.,+-]+)*;base64,[A-Za-z0-9+\/=]*$/.test(String(v ?? '')) ? v : '';
+const list = v => Array.isArray(v) ? v.filter(x => x !== null && x !== undefined) : [];
+const cleanFile = a => ({...a, name:String(a.name||'arquivo'), type:String(a.type||''), size:Number(a.size)||0, data:safeData(a.data)});
+function cleanCard(c){
+  return {...c,
+    title:String(c.title||''),
+    col:okId(c.col)?c.col:'pendente',
+    work:okId(c.work)?c.work:'',
+    prio:['alta','media','baixa'].includes(c.prio)?c.prio:'media',
+    date:/^\d{4}-\d{2}-\d{2}$/.test(c.date||'')?c.date:'',
+    time:/^\d{2}:\d{2}$/.test(c.time||'')?c.time:'',
+    color:okColor(c.color)?c.color:null,
+    labels:list(c.labels).filter(okId),
+    members:list(c.members).map(String),
+    todos:list(c.todos).map(t=>({...t,text:String(t.text||''),done:!!t.done})),
+    attachments:list(c.attachments).map(cleanFile),
+    chat:list(c.chat).map(m=>({...m,author:String(m.author||''),time:String(m.time||''),text:String(m.text||''),attachments:list(m.attachments).map(cleanFile)}))
+  };
+}
+const cleanCols = v => list(v).filter(x=>okId(x.id)).map(x=>({...x,label:String(x.label||''),sub:x.sub?String(x.sub):x.sub}));
+const cleanTags = v => list(v).filter(x=>okId(x.id)).map(x=>({...x,color:okColor(x.color)?x.color:'#b3bac5'}));
 const COACH_LABEL = 'Equipe Prosa';
 function canSee(name){ return isAdminSession || name === currentUser; }
 function shownName(name){ return !name || canSee(name) ? (name||'') : COACH_LABEL; }
@@ -1572,8 +1643,8 @@ function avatarHtml(m,size=24){
   if(!canSee(m)) return '';
   const photo=memberPhoto(m);
   const ml=size===24?'margin-left:-4px':'margin-left:0';
-  if(photo)return`<img class="av" src="${photo}" title="${m}" style="width:${size}px;height:${size}px;object-fit:cover;border:2px solid white;border-radius:50%;${ml};flex-shrink:0;"/>`;
-  return`<div class="av ${avColor(m)}" title="${m}" style="width:${size}px;height:${size}px;font-size:${size===24?9:11}px;">${initials(m)}</div>`;
+  if(photo)return`<img class="av" src="${photo}" title="${esc(m)}" style="width:${size}px;height:${size}px;object-fit:cover;border:2px solid white;border-radius:50%;${ml};flex-shrink:0;"/>`;
+  return`<div class="av ${avColor(m)}" title="${esc(m)}" style="width:${size}px;height:${size}px;font-size:${size===24?9:11}px;">${esc(initials(m))}</div>`;
 }
 
 // ── FIREBASE: MEMBERS (global, shared across all users) ──
@@ -1700,6 +1771,7 @@ async function deleteBoard(id){
     // delete all cards
     const cardsSnap=await getDocs(collection(db,'boards',id,'cards'));
     for(const c of cardsSnap.docs) await deleteDoc(c.ref);
+    try{ const mats=await getDocs(collection(db,'boards',id,'materials')); await Promise.all(mats.docs.map(d=>deleteDoc(doc(db,'boards',id,'materials',d.id)))); }catch(e){ console.warn(e); }
     await deleteDoc(doc(db,'boards',id));
     setSyncDot('ok');
     if(currentBoardId===id){closeBoard();}
@@ -1712,8 +1784,8 @@ function openBoard(id){
   currentBoardId=id;
   const board=[...myBoards,...sharedBoards].find(b=>b.id===id);
   if(!board)return;
-  cols=board.cols||[...DEFAULT_COLS];
-  works=board.works||[...DEFAULT_WORKS];
+  cols=board.cols?cleanCols(board.cols):[...DEFAULT_COLS];
+  works=board.works?cleanTags(board.works):[...DEFAULT_WORKS];
   // unsubscribe previous listener
   if(boardUnsubscribe)boardUnsubscribe();
   // real-time listener for cards
@@ -1722,11 +1794,11 @@ function openBoard(id){
     if(boardSnap.exists()){
       const data = boardSnap.data();
       if(data.labels){
-        boardLabels = data.labels;
+        boardLabels = cleanTags(data.labels);
         localStorage.setItem('planeja_labels_'+id, JSON.stringify(boardLabels));
       }
-      if(data.cols) cols = data.cols;
-      if(data.works) works = data.works;
+      if(data.cols) cols = cleanCols(data.cols);
+      if(data.works) works = cleanTags(data.works);
       // Sync theme color/overlay from Firestore (shared across all members)
       if(data.theme){
         const ft = data.theme;
@@ -1748,15 +1820,21 @@ function openBoard(id){
   });
   // Listen to cards subcollection
   const cardsUnsub = onSnapshot(collection(db,'boards',id,'cards'),(snap)=>{
-    cards=snap.docs.map(d=>({id:d.id,...d.data()}));
+    cards=snap.docs.filter(d=>okId(d.id)).map(d=>cleanCard({...d.data(),id:d.id}));
     if(document.getElementById('active-board-area').style.display!=='none'){
       renderStats();
       renderBoard();
       if(currentView==='timeline') renderTimeline();
     }
   });
+  materials=[]; materialsError=false;
+  const matUnsub = onSnapshot(collection(db,'boards',id,'materials'),(snap)=>{
+    materials=snap.docs.filter(d=>okId(d.id)).map(d=>{const m=d.data();return {...m,id:d.id,title:String(m.title||''),author:String(m.author||''),file:m.file?cleanFile(m.file):null};})
+      .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    materialsError=false; renderMaterials();
+  },(e)=>{ console.warn('materials',e); materialsError=true; renderMaterials(); });
   // Combined unsubscribe
-  boardUnsubscribe = ()=>{ boardDocUnsub(); cardsUnsub(); };
+  boardUnsubscribe = ()=>{ boardDocUnsub(); cardsUnsub(); matUnsub(); };
   document.getElementById('board-list-wrap').style.display='none';
   document.getElementById('active-board-area').style.display='block';
   document.getElementById('customize-btn').style.display='flex';
@@ -1787,11 +1865,14 @@ function openBoard(id){
     membersBarEl.innerHTML = boardMembers.map(name=>{
       const photo = memberPhoto(name);
       return photo
-        ? `<img src="${photo}" title="${name}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid white;margin-left:-6px;flex-shrink:0;"/>`
-        : `<div title="${name}" style="width:28px;height:28px;border-radius:50%;background:${avBg(name)};color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid white;margin-left:-6px;flex-shrink:0;">${initials(name)}</div>`;
+        ? `<img src="${photo}" title="${esc(name)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid white;margin-left:-6px;flex-shrink:0;"/>`
+        : `<div title="${esc(name)}" style="width:28px;height:28px;border-radius:50%;background:${avBg(name)};color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid white;margin-left:-6px;flex-shrink:0;">${esc(initials(name))}</div>`;
     }).join('') + (extra > 0 ? `<div style="width:28px;height:28px;border-radius:50%;background:#eaefef;color:#596061;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid white;margin-left:-6px;">+${extra}</div>` : '');
     membersBarEl.style.paddingLeft = boardMembers.length > 1 ? '6px' : '0';
   }
+  const seal = document.getElementById('coach-seal');
+  if(seal) seal.style.display = (!isAdminSession && board.type==='shared') ? 'inline-flex' : 'none';
+  setView('kanban');
   // Update header title to show board name
   const htEl = document.getElementById('header-title');
   if(htEl) htEl.textContent = board.name || 'Planeja';
@@ -1885,7 +1966,7 @@ function renderBoardList(){
     const firstName = currentUser ? currentUser.split(' ')[0] : '';
     headerEl.innerHTML = `
       <section style="padding:32px 0 24px;">
-        <h1 style="font-size:3.5rem;font-weight:800;color:#2c3435;line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px;">Olá, ${firstName}!</h1>
+        <h1 style="font-size:3.5rem;font-weight:800;color:#2c3435;line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px;">Olá, ${esc(firstName)}!</h1>
         <p style="font-size:1.125rem;color:#596061;font-weight:400;">O que vamos planejar hoje?</p>
       </section>`;
   }
@@ -1916,11 +1997,11 @@ function renderBoardList(){
             <span class="material-symbols-outlined" style="font-size:18px;">more_horiz</span>
           </button>
         </div>
-        <h3 style="font-size:1.125rem;font-weight:700;color:#2c3435;letter-spacing:-0.02em;margin-bottom:6px;">${b.name}</h3>
+        <h3 style="font-size:1.125rem;font-weight:700;color:#2c3435;letter-spacing:-0.02em;margin-bottom:6px;">${esc(b.name)}</h3>
         <p style="font-size:13px;color:#596061;line-height:1.5;margin-bottom:20px;">${b.type==='shared'?'Board compartilhado com a equipe.':'Board pessoal.'}</p>
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:11px;color:#757c7d;font-weight:500;">${(b.members||[]).filter(canSee).length} membro(s)</span>
-          ${b.type==='shared'?`<button onclick="event.stopPropagation();openShareModal('${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#3b675c;font-weight:600;font-family:var(--font);">Gerir acesso</button>`:''}
+          <span style="font-size:11px;color:#757c7d;font-weight:500;">${!isAdminSession&&b.type==='shared'?'Acompanhado pela Equipe Prosa':(b.members||[]).filter(canSee).length+' membro(s)'}</span>
+          ${b.type==='shared'&&(isAdminSession||b.owner===currentUser)?`<button onclick="event.stopPropagation();openShareModal('${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#3b675c;font-weight:600;font-family:var(--font);">Gerir acesso</button>`:''}
         </div>
       </div>`).join('')}
     </div>`;
@@ -1954,7 +2035,7 @@ function renderTabs(){
   works.forEach(w => {
     html += `<div class="tab-wrap">
       <input class="tab-edit-input" 
-        value="${w.label}" 
+        value="${esc(w.label)}" 
         title="Clique para filtrar · Edite o nome aqui"
         onclick="setTab('${w.id}')"
         onchange="renameWork('${w.id}',this.value)"
@@ -2012,14 +2093,14 @@ function renderBoard(){
       ondragover="onColDragOver(event,'${col.id}')" ondrop="onColDrop(event,'${col.id}')" ondragleave="this.classList.remove('drag-over')">
       <div class="col-header">
         <span class="col-drag-handle" draggable="true" ondragstart="onColDragStart(event,${ci})" ondragend="onColDragEnd(event)" title="Arrastar coluna">⠿</span>
-        <input class="col-title-input" value="${col.label}" onchange="renameCol('${col.id}',this.value)" onclick="this.select()" title="Clique para renomear"/>
+        <input class="col-title-input" value="${esc(col.label)}" onchange="renameCol('${col.id}',this.value)" onclick="this.select()" title="Clique para renomear"/>
         <div class="col-right">
           <span class="col-count">${cc.length}</span>
           <button class="col-icon-btn" onclick="openModal('${col.id}',null)" title="+">+</button>
           <button class="col-icon-btn" onclick="deleteCol('${col.id}')" style="color:#eb5a46;" title="×">×</button>
         </div>
       </div>
-      ${col.sub?`<div style="font-size:12px;color:#596061;margin:0 4px 8px;">${col.sub}</div>`:''}
+      ${col.sub?`<div style="font-size:12px;color:#596061;margin:0 4px 8px;">${esc(col.sub)}</div>`:''}
       ${cc.length===0?'<div class="empty">Sem tarefas aqui</div>':''}
       ${cc.map(card=>{
         const ov=isOverdue(card.date,card.col);
@@ -2030,13 +2111,13 @@ function renderBoard(){
           ondragstart="onCardDragStart(event,'${card.id}')" ondragend="onCardDragEnd(event)"
           ondblclick="openModal('${col.id}','${card.id}')"
           style="${cardBg}">
-          <div class="card-title">${searchQuery?highlightText(card.title,searchQuery):card.title}</div>
+          <div class="card-title">${highlightText(card.title,searchQuery)}</div>
           <div class="card-tags">
-            <span class="tag" style="background:${hexToRgba(getWorkColor(card.work),0.12)};color:${hexDarken(getWorkColor(card.work))};">${getWorkLabel(card.work)}</span>
+            <span class="tag" style="background:${hexToRgba(getWorkColor(card.work),0.12)};color:${hexDarken(getWorkColor(card.work))};">${esc(getWorkLabel(card.work))}</span>
             <span class="tag t-${card.prio}">${PRIO_LABEL[card.prio]}</span>
             ${card.date?`<span class="tag ${ov?'t-overdue':sn?'t-soon':'t-date'}">${ov?'Venceu ':''} ${fmtDate(card.date)}</span>`:''}
           </div>
-          ${(card.labels||[]).length?`<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;">${(card.labels||[]).map(lid=>{const l=boardLabels.find(x=>x.id===lid);return l?`<span class="label-pill" style="background:${l.color};color:${labelTextColor(l.color)};">${l.name}</span>`:''}).join('')}</div>`:''}
+          ${(card.labels||[]).length?`<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;">${(card.labels||[]).map(lid=>{const l=boardLabels.find(x=>x.id===lid);return l?`<span class="label-pill" style="background:${l.color};color:${labelTextColor(l.color)};">${esc(l.name)}</span>`:''}).join('')}</div>`:''}
           ${(()=>{
             const todos=card.todos||[];
             if(!todos.length) return '';
@@ -2051,7 +2132,7 @@ function renderBoard(){
               <div class="todo-items">
                 ${preview.map((t,i)=>`<div class="todo-item">
                   <input type="checkbox" class="todo-check" ${t.done?'checked':''} onclick="toggleTodo('${card.id}',${i},this.checked);event.stopPropagation();"/>
-                  <span class="todo-label ${t.done?'done':''}">${t.text}</span>
+                  <span class="todo-label ${t.done?'done':''}">${esc(t.text)}</span>
                 </div>`).join('')}
                 ${todos.length>3?`<div style="font-size:11px;color:var(--text3);padding-left:21px;">+ ${todos.length-3} mais...</div>`:''}
               </div>
@@ -2155,7 +2236,7 @@ async function delCard(id){
 }
 
 function refreshWorkSelect(){
-  document.getElementById('m-work').innerHTML=works.map(w=>`<option value="${w.id}">${w.label}</option>`).join('');
+  document.getElementById('m-work').innerHTML=works.map(w=>`<option value="${w.id}">${esc(w.label)}</option>`).join('');
 }
 
 function openModal(col,id){
@@ -2197,8 +2278,8 @@ function renderChips(){
     if(!canSee(m)) return '';
     const photo=memberPhoto(m);
     const av=photo?`<img src="${photo}" style="width:16px;height:16px;border-radius:50%;object-fit:cover;margin-right:2px;"/>`:
-      `<div style="width:16px;height:16px;border-radius:50%;background:${avBg(m)};display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:white;margin-right:2px;flex-shrink:0;">${initials(m)}</div>`;
-    return `<div class="chip" style="display:flex;align-items:center;">${av}${m}<span class="chip-x" onclick="removeMember(${i})">×</span></div>`;
+      `<div style="width:16px;height:16px;border-radius:50%;background:${avBg(m)};display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:white;margin-right:2px;flex-shrink:0;">${esc(initials(m))}</div>`;
+    return `<div class="chip" style="display:flex;align-items:center;">${av}${esc(m)}<span class="chip-x" onclick="removeMember(${i})">×</span></div>`;
   }).join('');
 }
 
@@ -2222,6 +2303,7 @@ async function saveCard(){
     createdBy:currentUser,
     updatedAt:Date.now()
   };
+  if(tooBig(data)){ showToast('Este cartão ficou grande demais. Remova um anexo ou use a aba Materiais.'); return; }
   await saveCard_db(data);
   closeModal();
   showToast(editingId?'Tarefa atualizada!':'Tarefa adicionada!');
@@ -2247,14 +2329,14 @@ function renderChatMessages(){
   el.innerHTML=msgs.map(msg=>{
     const author=shownName(msg.author);
     const photo=memberPhoto(author);
-    const avHtml=photo?`<img class="chat-msg-av" src="${photo}" style="width:24px;height:24px;object-fit:cover;border-radius:50%;"/>`:`<div class="chat-msg-av" style="background:${avBg(author)}">${initials(author)}</div>`;
-    const bodyHtml=hideNames(msg.text||'').replace(/@([\w\sÀ-ú]+?)(?=\s|$|[^\wÀ-ú\s])/g,'<span class="mention">@$1</span>');
+    const avHtml=photo?`<img class="chat-msg-av" src="${photo}" style="width:24px;height:24px;object-fit:cover;border-radius:50%;"/>`:`<div class="chat-msg-av" style="background:${avBg(author)}">${esc(initials(author))}</div>`;
+    const bodyHtml=esc(hideNames(msg.text||'')).replace(/@([\w\sÀ-ú]+?)(?=\s|$|[^\wÀ-ú\s])/g,'<span class="mention">@$1</span>');
     const attachHtml=(msg.attachments||[]).map(a=>{
-      if(a.type&&a.type.startsWith('image/'))return`<div class="chat-msg-attach"><img src="${a.data}" alt="${a.name}" onclick="window.open('${a.data}')" style="max-width:200px;border-radius:4px;cursor:pointer;display:block;"/></div>`;
+      if(a.type&&a.type.startsWith('image/'))return`<div class="chat-msg-attach"><img src="${a.data}" alt="${esc(a.name)}" onclick="window.open(this.src)" style="max-width:200px;border-radius:4px;cursor:pointer;display:block;"/></div>`;
       if(a.type&&a.type.startsWith('audio/'))return`<div class="chat-msg-attach"><div class="audio-player"><audio controls src="${a.data}" style="height:30px;width:160px;"></audio></div></div>`;
-      return`<div class="chat-msg-attach"><a class="file-attach" href="${a.data}" download="${a.name}"><div class="attach-icon ${fileIcon(a.name).cls}" style="width:24px;height:24px;font-size:9px;">${fileIcon(a.name).label}</div><div><div class="file-attach-name">${a.name}</div><div class="file-attach-size">${fmtSize(a.size)}</div></div></a></div>`;
+      return`<div class="chat-msg-attach"><a class="file-attach" href="${a.data}" download="${esc(a.name)}"><div class="attach-icon ${fileIcon(a.name).cls}" style="width:24px;height:24px;font-size:9px;">${fileIcon(a.name).label}</div><div><div class="file-attach-name">${esc(a.name)}</div><div class="file-attach-size">${fmtSize(a.size)}</div></div></a></div>`;
     }).join('');
-    return `<div class="chat-msg"><div class="chat-msg-header">${avHtml}<span class="chat-msg-name">${author}</span><span class="chat-msg-time">${msg.time}</span></div>${msg.text?`<div class="chat-msg-body">${bodyHtml}</div>`:''}${attachHtml?`<div class="chat-msg-attachments">${attachHtml}</div>`:''}</div>`;
+    return `<div class="chat-msg"><div class="chat-msg-header">${avHtml}<span class="chat-msg-name">${esc(author)}</span><span class="chat-msg-time">${esc(msg.time)}</span></div>${msg.text?`<div class="chat-msg-body">${bodyHtml}</div>`:''}${attachHtml?`<div class="chat-msg-attachments">${attachHtml}</div>`:''}</div>`;
   }).join('');
   el.scrollTop=el.scrollHeight;
 }
@@ -2267,6 +2349,7 @@ async function sendChatMsg(){
   const now=new Date();
   const time=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   card.chat.push({author:currentUser,text,time,attachments:[...chatAttachDraft]});
+  if(tooBig(card)){ card.chat.pop(); showToast('O cartão atingiu o limite de tamanho. Envie o arquivo pela aba Materiais.'); return; }
   await saveCard_db(card);
   input.value='';autoResize(input);
   chatAttachDraft=[];renderChatAttachPreview();
@@ -2365,13 +2448,13 @@ function gmailLogin(cb){
   if(!gClientId){showGcalHelp();return;}
   if(gAccessToken){cb();return;}
   const scope=encodeURIComponent('https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.send');
-  window.location.href=`https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(gClientId)}&redirect_uri=${encodeURIComponent('https://planeja-app.pages.dev')}&response_type=token&scope=${scope}&prompt=consent`;
+  window.location.href=`https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(gClientId)}&redirect_uri=${encodeURIComponent('https://planeja.prosaeduca.com.br')}&response_type=token&scope=${scope}&prompt=consent`;
 }
 
 function gcalLogin(){
   if(!gClientId){ showToast('Salve o Client ID primeiro.'); return; }
   const scope=encodeURIComponent('https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.send');
-  window.location.href=`https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(gClientId)}&redirect_uri=${encodeURIComponent('https://planeja-app.pages.dev')}&response_type=token&scope=${scope}&prompt=consent`;
+  window.location.href=`https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(gClientId)}&redirect_uri=${encodeURIComponent('https://planeja.prosaeduca.com.br')}&response_type=token&scope=${scope}&prompt=consent`;
 }
 
 // ── GOOGLE CALENDAR ──
@@ -2454,7 +2537,7 @@ function renderSettingsModal(){
   document.getElementById('settings-works').innerHTML=settingsDraft.map((w,i)=>`
     <div class="settings-work">
       <div class="settings-work-header"><div class="work-dot" style="background:${w.color};"></div><label style="margin:0;">Nome</label></div>
-      <input type="text" value="${w.label}" oninput="updateSettingLabel(${i},this.value)"/>
+      <input type="text" value="${esc(w.label)}" oninput="updateSettingLabel(${i},this.value)"/>
       <div style="font-size:11px;color:#5e6c84;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px;">Cor</div>
       <div class="color-swatches">${SWATCH_COLORS.map(c=>`<div class="swatch ${w.color===c?'selected':''}" style="background:${c};" onclick="pickColor(${i},'${c}',this)"></div>`).join('')}</div>
     </div>`).join('');
@@ -2769,7 +2852,7 @@ async function switchBoardView(view){
 
 // ── KEYBOARD ──
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeModal();closeGcalModal();closeSettings();closeMembersModal();closeChat();closeBoardModal();closeShareModal();closeTodoModal();document.getElementById('trash-overlay')?.classList.remove('open');hideMentionPopup();}
+  if(e.key==='Escape'){closeModal();closeGcalModal();closeSettings();closeMembersModal();closeChat();closeBoardModal();closeShareModal();closeTodoModal();closeMaterialModal();document.getElementById('trash-overlay')?.classList.remove('open');hideMentionPopup();}
 });
 document.getElementById('m-member').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addMember();}});
 document.getElementById('todo-new-input').addEventListener('keydown',e=>{
@@ -2782,7 +2865,7 @@ document.getElementById('chat-input').addEventListener('keydown',e=>{
     sendChatMsg();
   }
 });
-[document.getElementById('modal-overlay'),document.getElementById('gcal-overlay'),document.getElementById('settings-overlay'),document.getElementById('members-overlay'),document.getElementById('chat-overlay'),document.getElementById('board-modal-overlay'),document.getElementById('share-overlay'),document.getElementById('todo-overlay'),document.getElementById('trash-overlay')].forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});});
+[document.getElementById('modal-overlay'),document.getElementById('gcal-overlay'),document.getElementById('settings-overlay'),document.getElementById('members-overlay'),document.getElementById('chat-overlay'),document.getElementById('board-modal-overlay'),document.getElementById('share-overlay'),document.getElementById('todo-overlay'),document.getElementById('trash-overlay'),document.getElementById('material-overlay')].forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});});
 
 // ── OAUTH TOKEN CAPTURE ──
 (function(){
@@ -2819,7 +2902,7 @@ function renderTodoModal(){
   document.getElementById('todo-modal-list').innerHTML = todoDraft.map((t,i)=>`
     <div class="todo-modal-item">
       <input type="checkbox" class="todo-modal-check" ${t.done?'checked':''} onchange="updateTodoDone(${i},this.checked)"/>
-      <input type="text" class="todo-modal-input ${t.done?'done-text':''}" value="${t.text.replace(/"/g,'&quot;')}"
+      <input type="text" class="todo-modal-input ${t.done?'done-text':''}" value="${esc(t.text)}"
         oninput="updateTodoText(${i},this.value)"
         onkeydown="if(event.key==='Enter'){event.preventDefault();focusTodoInput();}"
       />
@@ -2874,7 +2957,10 @@ function setView(v){
   currentView = v;
   document.getElementById('vbtn-kanban').classList.toggle('active', v==='kanban');
   document.getElementById('vbtn-timeline').classList.toggle('active', v==='timeline');
+  document.getElementById('vbtn-materials').classList.toggle('active', v==='materials');
+  document.getElementById('materials-outer').style.display = v==='materials' ? 'block' : 'none';
   document.getElementById('board-wrap').style.display = v==='kanban' ? '' : 'none';
+  if(v==='materials') renderMaterials();
   document.getElementById('timeline-outer').style.display = v==='timeline' ? 'flex' : 'none';
   document.getElementById('stats').style.display = v==='kanban' ? '' : 'none';
   if(v==='timeline'){ tlOffset=0; renderTimeline(); }
@@ -2997,7 +3083,7 @@ function renderTimeline(){
   const headCols = cols.map((col,i)=>{
     const isToday = col.date.toDateString()===today.toDateString();
     return `<div class="tl-head-cell ${isToday?'today-col':''}" style="width:${colWidth}%;">
-      <div>${col.label}</div>
+      <div>${esc(col.label)}</div>
       <div class="tl-day-num" style="font-size:13px;font-weight:700;">${col.dayLabel||''}</div>
     </div>`;
   }).join('');
@@ -3009,7 +3095,7 @@ function renderTimeline(){
   function buildRow(memberProfile, rowCards){
     const avHtml = memberProfile.photo
       ? `<img class="tl-member-av" src="${memberProfile.photo}" style="object-fit:cover;"/>`
-      : `<div class="tl-member-av" style="background:${avBg(memberProfile.name)}">${initials(memberProfile.name)}</div>`;
+      : `<div class="tl-member-av" style="background:${avBg(memberProfile.name)}">${esc(initials(memberProfile.name))}</div>`;
 
     const BAR_H = 28;   // bar height px
     const BAR_GAP = 4;  // gap between lanes px
@@ -3061,18 +3147,18 @@ function renderTimeline(){
 
       return `<div class="tl-bar ${isDone?'tl-bar-done':''}" 
         style="left:${left}%;width:${barW}%;top:${topPx}px;height:${BAR_H}px;background:${bgColor};border:1.5px solid ${borderColor};cursor:pointer;"
-        title="${card.title}${card.date?' — '+card.date:''}"
+        title="${esc(card.title)}${card.date?' — '+card.date:''}"
         onclick="openModal('${card.col}','${card.id}')"
         onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(44,52,53,0.15)'"
         onmouseleave="this.style.transform='';this.style.boxShadow=''">
-        <span class="tl-bar-label" style="color:${textColor};">${card.title}${prioIcon}</span>
+        <span class="tl-bar-label" style="color:${textColor};">${esc(card.title)}${prioIcon}</span>
       </div>`;
     }).join('');
 
     return `<div class="tl-member-row" style="min-height:${trackH}px;">
       <div class="tl-member-label" style="align-items:flex-start;padding-top:${TOP_PAD + 4}px;">
         ${avHtml}
-        <span class="tl-member-name">${memberProfile.name}</span>
+        <span class="tl-member-name">${esc(memberProfile.name)}</span>
       </div>
       <div class="tl-member-track" style="min-height:${trackH}px;">
         ${gridLines}
@@ -3110,7 +3196,7 @@ function renderTimeline(){
   const noDatHtml = noDate.length ? `
     <div class="tl-nodate-section">
       <div class="tl-nodate-label">Sem prazo definido</div>
-      <div class="tl-nodate-chips">${noDate.map(c=>`<div class="tl-nodate-chip">${c.title}</div>`).join('')}</div>
+      <div class="tl-nodate-chips">${noDate.map(c=>`<div class="tl-nodate-chip">${esc(c.title)}</div>`).join('')}</div>
     </div>` : '';
 
   wrap.innerHTML = `
@@ -3211,7 +3297,7 @@ function renderFilterPanel(){
     return `<label class="filter-option">
       <input type="checkbox" ${checked?'checked':''} onchange="toggleFilterWork('${w.id}',this.checked)"/>
       <div class="filter-dot" style="background:${w.color};"></div>
-      <span class="filter-option-label">${w.label}</span>
+      <span class="filter-option-label">${esc(w.label)}</span>
     </label>`;
   }).join('');
 
@@ -3294,7 +3380,7 @@ function renderFilterChips(){
 
   const bar = document.getElementById('filter-chips-bar');
   if(bar) bar.innerHTML = chips.map((c,i)=>`
-    <div class="filter-chip">${c.label}<button class="filter-chip-x" onclick="removeFilterChip(${i})">×</button></div>`).join('');
+    <div class="filter-chip">${esc(c.label)}<button class="filter-chip-x" onclick="removeFilterChip(${i})">×</button></div>`).join('');
   // Store remove fns
   window._filterChipRemovers = chips.map(c=>c.remove);
 }
@@ -3343,7 +3429,8 @@ let mediaRecorder = null;
 let audioChunks = [];
 let isRecording = false;
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+const MAX_FILE_SIZE = 700 * 1024; // cada documento do Firestore aceita no máximo 1 MB
+const tooBig = obj => new Blob([JSON.stringify(obj)]).size > 1000000;
 
 function fileIcon(name){
   const ext = name.split('.').pop().toLowerCase();
@@ -3373,7 +3460,7 @@ function fileToBase64(file){
 // ── CARD ATTACHMENTS ──
 async function handleCardAttach(input){
   for(const file of Array.from(input.files)){
-    if(file.size > MAX_FILE_SIZE){ showToast(`"${file.name}" excede 2MB — ignorado.`); continue; }
+    if(file.size > MAX_FILE_SIZE){ showToast(`"${file.name}" passa de 700 KB. Use a aba Materiais com um link.`); continue; }
     const data = await fileToBase64(file);
     cardAttachDraft.push({name:file.name, size:file.size, type:file.type, data});
   }
@@ -3389,11 +3476,11 @@ function renderCardAttachList(){
     const isImg = a.type.startsWith('image/');
     return `<div class="attach-item">
       <div class="attach-icon ${ico.cls}">${ico.label}</div>
-      <span class="attach-name" title="${a.name}">${a.name}</span>
+      <span class="attach-name" title="${esc(a.name)}">${esc(a.name)}</span>
       <span class="attach-size">${fmtSize(a.size)}</span>
       <button class="attach-del" onclick="removeCardAttach(${i})">×</button>
     </div>
-    ${isImg?`<img class="attach-img-preview" src="${a.data}" onclick="window.open('${a.data}')"/>`:''}`
+    ${isImg?`<img class="attach-img-preview" src="${a.data}" onclick="window.open(this.src)"/>`:''}`
   }).join('');
 }
 
@@ -3404,7 +3491,7 @@ function removeCardAttach(i){ cardAttachDraft.splice(i,1); renderCardAttachList(
 // ── CHAT ATTACHMENTS ──
 async function handleChatAttach(input){
   for(const file of Array.from(input.files)){
-    if(file.size > MAX_FILE_SIZE){ showToast(`"${file.name}" excede 2MB.`); continue; }
+    if(file.size > MAX_FILE_SIZE){ showToast(`"${file.name}" passa de 700 KB.`); continue; }
     const data = await fileToBase64(file);
     chatAttachDraft.push({name:file.name, size:file.size, type:file.type, data});
   }
@@ -3422,8 +3509,8 @@ function renderChatAttachPreview(){
     const isAudio = a.type.startsWith('audio/');
     let thumb;
     if(isImg) thumb=`<img src="${a.data}" style="width:48px;height:48px;border-radius:4px;object-fit:cover;border:1px solid #dfe1e6;"/>`;
-    else if(isAudio) thumb=`<div class="audio-thumb"><svg width="12" height="12" viewBox="0 0 16 16" fill="#216e4e"><path d="M8 1a2 2 0 00-2 2v5a2 2 0 004 0V3a2 2 0 00-2-2z"/><path d="M3 8a5 5 0 0010 0"/></svg>${a.name.substring(0,8)}</div>`;
-    else thumb=`<div class="file-thumb"><div style="font-size:11px;font-weight:700;">${fileIcon(a.name).label}</div><div style="font-size:9px;overflow:hidden;text-overflow:ellipsis;max-width:56px;">${a.name.substring(0,10)}</div></div>`;
+    else if(isAudio) thumb=`<div class="audio-thumb"><svg width="12" height="12" viewBox="0 0 16 16" fill="#216e4e"><path d="M8 1a2 2 0 00-2 2v5a2 2 0 004 0V3a2 2 0 00-2-2z"/><path d="M3 8a5 5 0 0010 0"/></svg>${esc(a.name.substring(0,8))}</div>`;
+    else thumb=`<div class="file-thumb"><div style="font-size:11px;font-weight:700;">${fileIcon(a.name).label}</div><div style="font-size:9px;overflow:hidden;text-overflow:ellipsis;max-width:56px;">${esc(a.name.substring(0,10))}</div></div>`;
     return `<div class="chat-attach-thumb">${thumb}<button class="chat-attach-x" onclick="removeChatAttach(${i})">×</button></div>`;
   }).join('');
 }
@@ -3441,7 +3528,7 @@ async function toggleMicRecording(){
     mediaRecorder.ondataavailable = e=>{ if(e.data.size>0) audioChunks.push(e.data); };
     mediaRecorder.onstop = ()=>{
       const blob = new Blob(audioChunks,{type:'audio/webm'});
-      if(blob.size > MAX_FILE_SIZE){ showToast('Áudio muito longo — máx 2MB'); stream.getTracks().forEach(t=>t.stop()); return; }
+      if(blob.size > MAX_FILE_SIZE){ showToast('Áudio muito longo — máx 700 KB'); stream.getTracks().forEach(t=>t.stop()); return; }
       const reader = new FileReader();
       reader.onload = e=>{
         chatAttachDraft.push({name:'audio_'+Date.now()+'.webm', size:blob.size, type:'audio/webm', data:e.target.result});
@@ -3495,7 +3582,7 @@ function renderSelectedLabels(){
   const el = document.getElementById('card-selected-labels'); if(!el) return;
   el.innerHTML = cardLabelsDraft.map(lid=>{
     const l = boardLabels.find(x=>x.id===lid);
-    return l ? `<span class="label-pill label-pill-expanded" style="background:${l.color};color:${labelTextColor(l.color)};">${l.name}</span>` : '';
+    return l ? `<span class="label-pill label-pill-expanded" style="background:${l.color};color:${labelTextColor(l.color)};">${esc(l.name)}</span>` : '';
   }).join('');
 }
 
@@ -3517,7 +3604,7 @@ function renderLabelList(){
     return `<div class="label-list-item ${checked?'selected':''}" onclick="toggleLabel('${l.id}')">
       <div class="label-check ${checked?'checked':''}">${checked?'<svg width="10" height="10" viewBox="0 0 10 8" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M1 4l3 3 5-6"/></svg>':''}</div>
       <div class="label-swatch" style="background:${l.color};"></div>
-      <span class="label-item-name">${l.name}</span>
+      <span class="label-item-name">${esc(l.name)}</span>
       <button class="label-item-del" onclick="deleteLabel('${l.id}');event.stopPropagation();" title="Excluir label">×</button>
     </div>`;
   }).join('');
@@ -3612,9 +3699,9 @@ function cardMatchesSearch(card){
 }
 
 function highlightText(text, q){
-  if(!q) return text;
+  if(!q) return esc(text);
   const regex = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')', 'gi');
-  return text.replace(regex,'<span class="search-highlight">$1</span>');
+  return String(text).split(regex).map((part,i)=>i%2?'<span class="search-highlight">'+esc(part)+'</span>':esc(part)).join('');
 }
 
 
@@ -3731,8 +3818,8 @@ function showTrash(){
     list.innerHTML = trashItems.map((c,i)=>`
       <div class="trash-item">
         <div style="flex:1;">
-          <div class="trash-item-title">${c.title}</div>
-          <div class="trash-item-meta">${shownName(c.deletedBy)}  •  ${new Date(c.deletedAt).toLocaleDateString('pt-BR')}</div>
+          <div class="trash-item-title">${esc(c.title)}</div>
+          <div class="trash-item-meta">${esc(shownName(c.deletedBy))}  •  ${new Date(c.deletedAt).toLocaleDateString('pt-BR')}</div>
         </div>
         <button class="trash-restore-btn" onclick="restoreCard(${i})">Restaurar</button>
       </div>`).join('');
@@ -3888,14 +3975,14 @@ function renderNotifications(){
     const tc = textColors[n.type]||'#596061';
     const timeStr = formatNotifTime(n.at);
     const unreadDot = !n.read ? '<span style="width:6px;height:6px;border-radius:50%;background:#3b675c;flex-shrink:0;margin-top:4px;"></span>' : '<span style="width:6px;height:6px;flex-shrink:0;"></span>';
-    return `<div onclick="onNotifClick('${n.boardId||''}','${n.cardId||''}')" style="display:flex;align-items:flex-start;gap:12px;padding:12px 20px;cursor:pointer;transition:background .1s;${!n.read?'background:rgba(59,103,92,0.03);':''}" onmouseover="this.style.background='#f8fafa'" onmouseout="this.style.background='${!n.read?'rgba(59,103,92,0.03)':'transparent'}'">
+    return `<div onclick="onNotifClick('${okId(n.boardId)?n.boardId:''}','${okId(n.cardId)?n.cardId:''}')" style="display:flex;align-items:flex-start;gap:12px;padding:12px 20px;cursor:pointer;transition:background .1s;${!n.read?'background:rgba(59,103,92,0.03);':''}" onmouseover="this.style.background='#f8fafa'" onmouseout="this.style.background='${!n.read?'rgba(59,103,92,0.03)':'transparent'}'">
       ${unreadDot}
       <div style="width:32px;height:32px;border-radius:10px;background:${bg};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <span class="material-symbols-outlined" style="font-size:16px;color:${tc};">${icon}</span>
       </div>
       <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;font-weight:600;color:#2c3435;line-height:1.3;margin-bottom:2px;">${n.title}</div>
-        <div style="font-size:12px;color:#596061;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.body}</div>
+        <div style="font-size:13px;font-weight:600;color:#2c3435;line-height:1.3;margin-bottom:2px;">${esc(n.title)}</div>
+        <div style="font-size:12px;color:#596061;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(n.body)}</div>
         <div style="font-size:10px;color:#acb3b4;margin-top:4px;">${timeStr}</div>
       </div>
     </div>`;
@@ -4010,7 +4097,7 @@ function exportRoadmapPDF(){
   const headCols = cols.map(col=>{
     const isToday = col.date.toDateString()===today.toDateString();
     return `<div style="flex:1;text-align:center;font-size:8px;font-weight:600;color:${isToday?'#3b675c':'#596061'};padding:2px 0;border-right:1px solid #eaefef;${isToday?'background:rgba(59,103,92,0.05);':''}">
-      ${col.label}<br><span style="font-size:9px;font-weight:800;">${col.dayLabel||''}</span>
+      ${esc(col.label)}<br><span style="font-size:9px;font-weight:800;">${col.dayLabel||''}</span>
     </div>`;
   }).join('');
 
@@ -4021,7 +4108,7 @@ function exportRoadmapPDF(){
 
     const av = mp.photo
       ? `<img src="${mp.photo}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0;"/>`
-      : `<div style="width:24px;height:24px;border-radius:50%;background:${avBg(mp.name)};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;flex-shrink:0;">${initials(mp.name)}</div>`;
+      : `<div style="width:24px;height:24px;border-radius:50%;background:${avBg(mp.name)};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;flex-shrink:0;">${esc(initials(mp.name))}</div>`;
 
     const barsHtml = cardsInRange.sort((a,b)=>new Date(a.date)-new Date(b.date)).map(card=>{
       const left = tlPct(card.date, start, end);
@@ -4037,14 +4124,14 @@ function exportRoadmapPDF(){
       const workName = (works.find(wk=>wk.id===card.work)||{label:''}).label;
       const prioTxt = card.prio==='alta'?' ●':card.prio==='media'?' ◐':'';
       return `<div style="position:absolute;left:${left}%;width:${barW}%;top:6px;height:20px;background:${bg};border:1.5px solid ${border};border-radius:4px;padding:0 5px;display:flex;align-items:center;overflow:hidden;box-sizing:border-box;">
-        <span style="font-size:8px;font-weight:700;color:${txt};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${card.title}${prioTxt}${isDone?' ✓':''}</span>
+        <span style="font-size:8px;font-weight:700;color:${txt};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(card.title)}${prioTxt}${isDone?' ✓':''}</span>
       </div>`;
     }).join('');
 
     return `<div style="display:flex;align-items:center;margin-bottom:4px;border-bottom:1px solid #f0f4f4;padding-bottom:4px;">
       <div style="width:110px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding-right:8px;">
         ${av}
-        <span style="font-size:10px;font-weight:600;color:#2c3435;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${mp.name}</span>
+        <span style="font-size:10px;font-weight:600;color:#2c3435;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(mp.name)}</span>
       </div>
       <div style="flex:1;position:relative;height:32px;">${barsHtml}</div>
     </div>`;
@@ -4067,7 +4154,7 @@ function exportRoadmapPDF(){
     if(!wobj) return '';
     return `<div style="display:flex;align-items:center;gap:4px;">
       <div style="width:10px;height:10px;border-radius:2px;background:${wobj.color};flex-shrink:0;"></div>
-      <span style="font-size:9px;color:#596061;">${wobj.label}</span>
+      <span style="font-size:9px;color:#596061;">${esc(wobj.label)}</span>
     </div>`;
   }).join('');
 
@@ -4086,7 +4173,7 @@ function exportRoadmapPDF(){
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<title>Roadmap – ${boardName}</title>
+<title>Roadmap – ${esc(boardName)}</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; color: #2c3435; }
@@ -4108,7 +4195,7 @@ function exportRoadmapPDF(){
       </div>
       <div>
         <div style="font-size:9px;font-weight:700;color:#757c7d;text-transform:uppercase;letter-spacing:0.1em;">Planeja · Roadmap</div>
-        <div style="font-size:20px;font-weight:800;color:#2c3435;letter-spacing:-0.02em;line-height:1.1;">${boardName}</div>
+        <div style="font-size:20px;font-weight:800;color:#2c3435;letter-spacing:-0.02em;line-height:1.1;">${esc(boardName)}</div>
       </div>
     </div>
     <div style="text-align:right;">
@@ -4163,7 +4250,7 @@ function exportRoadmapPDF(){
   <!-- Footer -->
   <div style="margin-top:20px;padding-top:10px;border-top:1px solid #eaefef;display:flex;justify-content:space-between;align-items:center;">
     <span style="font-size:8px;color:#acb3b4;">● Alta prioridade &nbsp;&nbsp; ◐ Média prioridade &nbsp;&nbsp; ✓ Concluído &nbsp;&nbsp; 🔴 Atrasado</span>
-    <span style="font-size:8px;color:#acb3b4;">Planeja · planeja-app.pages.dev</span>
+    <span style="font-size:8px;color:#acb3b4;">Planeja · planeja.prosaeduca.com.br</span>
   </div>
 
 </div>
@@ -4185,6 +4272,76 @@ function exportRoadmapPDF(){
   win.document.close();
 }
 
+
+// ── MATERIAIS E RELATÓRIOS ──
+let materials = [], materialsError = false;
+const safeUrl = v => { try{ const u=new URL(v); return u.protocol==='https:' ? u.href : ''; }catch(e){ return ''; } };
+
+function renderMaterials(){
+  const el=document.getElementById('materials-list'); if(!el) return;
+  const board=[...myBoards,...sharedBoards].find(b=>b.id===currentBoardId);
+  document.getElementById('mat-visibility').textContent = isAdminSession
+    ? 'Visível para quem tem acesso a este quadro.'
+    : (board?.type==='shared' ? 'Visível para você e para a Equipe Prosa.' : 'Este quadro não aparece para outras pessoas.');
+  if(materialsError){ el.innerHTML='<div class="mat-empty">Não foi possível carregar os materiais. Fale com a Equipe Prosa.</div>'; return; }
+  if(!materials.length){ el.innerHTML='<div class="mat-empty">Nada por aqui ainda. Use “Adicionar” para enviar um arquivo ou colar um link.</div>'; return; }
+  el.innerHTML=materials.map(m=>{
+    const url=m.url?safeUrl(m.url):'';
+    const when=m.createdAt?new Date(m.createdAt).toLocaleDateString('pt-BR'):'';
+    const detail=m.file?esc(m.file.name)+' · '+fmtSize(m.file.size):(url?'Link · '+esc(new URL(url).hostname):'');
+    const open=m.file?`<button class="mat-btn" onclick="downloadMaterial('${m.id}')">Baixar</button>`
+      :(url?`<a class="mat-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir</a>`:'');
+    const del=(isAdminSession||m.author===currentUser)?`<button class="mat-btn mat-del" onclick="deleteMaterial('${m.id}')">Excluir</button>`:'';
+    return `<div class="mat-item">
+      <span class="mat-kind ${m.kind==='relatorio'?'rel':''}">${m.kind==='relatorio'?'Relatório':'Material'}</span>
+      <div class="mat-info"><div class="mat-title">${esc(m.title)}</div><div class="mat-meta">${detail}</div><div class="mat-meta">${esc(shownName(m.author))} · ${when}</div></div>
+      <div class="mat-actions">${open}${del}</div>
+    </div>`;
+  }).join('');
+}
+
+function openMaterialModal(){
+  ['mat-title','mat-url','mat-file'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('mat-kind').value='material';
+  document.getElementById('mat-error').textContent='';
+  document.getElementById('material-overlay').classList.add('open');
+}
+function closeMaterialModal(){ document.getElementById('material-overlay').classList.remove('open'); }
+
+async function saveMaterial(){
+  const err=t=>{document.getElementById('mat-error').textContent=t;};
+  const title=document.getElementById('mat-title').value.trim();
+  const kind=document.getElementById('mat-kind').value;
+  const file=document.getElementById('mat-file').files[0];
+  const rawUrl=document.getElementById('mat-url').value.trim();
+  if(!title) return err('Dê um título.');
+  if(!file && !rawUrl) return err('Escolha um arquivo ou cole um link.');
+  if(file && rawUrl) return err('Envie o arquivo ou o link, um de cada vez.');
+  if(file && file.size>MAX_FILE_SIZE) return err('O arquivo passa de 700 KB. Guarde em um Drive e cole o link.');
+  if(rawUrl && !safeUrl(rawUrl)) return err('O link precisa começar com https://');
+  const btn=document.getElementById('mat-save'); btn.disabled=true; err('Salvando...');
+  try{
+    const id=String(Date.now());
+    const data={id,title,kind,author:currentUser,createdAt:Date.now(),url:file?'':safeUrl(rawUrl),
+      file:file?{name:file.name,type:file.type||'application/octet-stream',size:file.size,data:await fileToBase64(file)}:null};
+    if(tooBig(data)) return err('O arquivo é grande demais. Use um link.');
+    await setDoc(doc(db,'boards',currentBoardId,'materials',id),data);
+    closeMaterialModal(); showToast('Adicionado!');
+  }catch(e){ console.error(e); err('Não foi possível salvar. Tente novamente.'); }
+  finally{ btn.disabled=false; }
+}
+
+function downloadMaterial(id){
+  const m=materials.find(x=>x.id===id); if(!m?.file?.data) return showToast('Arquivo indisponível.');
+  const a=document.createElement('a'); a.href=m.file.data; a.download=m.file.name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function deleteMaterial(id){
+  const m=materials.find(x=>x.id===id); if(!m) return;
+  if(!confirm(`Excluir "${m.title}"? Não dá para desfazer.`)) return;
+  try{ await deleteDoc(doc(db,'boards',currentBoardId,'materials',id)); showToast('Excluído.'); }
+  catch(e){ console.error(e); showToast('Não foi possível excluir.'); }
+}
 
 // ── BOARD CONTEXT MENU ──
 let _ctxMenuOpen = null;
@@ -4355,7 +4512,7 @@ function stopDragScroll(){
 }
 
 // ── EXPOSE GLOBALS (needed for inline onclick) ──
-Object.assign(window,{
+Object.assign(window,{openMaterialModal,closeMaterialModal,saveMaterial,downloadMaterial,deleteMaterial,
   pickCardColor,
   updateBottomNav,
   isAppAdmin, setAppAdmins, toggleAdminStatus, initAdminsIfEmpty,
