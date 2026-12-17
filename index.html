@@ -4374,6 +4374,8 @@ function renderMaterials(){
     const status=[got?(m.file?'Baixado':'Aberto')+' por você em '+day(got):'',...others].filter(Boolean).join(' · ');
     const url=m.url?safeUrl(m.url):'';
     const when=m.createdAt?new Date(m.createdAt).toLocaleDateString('pt-BR'):'';
+    // No quadro compartilhado, o que os coaches enviam é assinado pela equipe, inclusive na visão deles.
+    const by=board?.type==='shared'&&APP_ADMINS.includes(m.author)?COACH_LABEL:shownName(m.author);
     const detail=m.file?esc(m.file.name)+' · '+fmtSize(m.file.size):(url?'Link · '+esc(new URL(url).hostname):'');
     const open=m.file?`<button class="mat-btn" onclick="downloadMaterial('${m.id}')">${got?'Baixar de novo':'Baixar'}</button>`
       :(url?`<a class="mat-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="markOpened('${m.id}')">Abrir</a>`:'');
@@ -4381,7 +4383,7 @@ function renderMaterials(){
     return `<div class="mat-item ${mine?'done':''}">
       <label class="mat-check" title="${mine?'Desmarcar':'Marcar como feito'}"><input type="checkbox" ${mine?'checked':''} onchange="toggleMaterialDone('${m.id}',this.checked)"/><span>${mine?'Feito':'Marcar'}</span></label>
       <span class="mat-kind ${m.kind==='relatorio'?'rel':''}">${m.kind==='relatorio'?'Relatório':'Material'}</span>
-      <div class="mat-info"><div class="mat-title">${esc(m.title)}</div><div class="mat-meta">${detail}</div><div class="mat-meta">${esc(shownName(m.author))} · ${when}</div>${status?`<div class="mat-status">${status}</div>`:''}</div>
+      <div class="mat-info"><div class="mat-title">${esc(m.title)}</div><div class="mat-meta">${detail}</div><div class="mat-meta">${esc(by)} · ${when}</div>${status?`<div class="mat-status">${status}</div>`:''}</div>
       <div class="mat-actions">${open}${del}</div>
     </div>`;
   }).join('');
