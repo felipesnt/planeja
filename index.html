@@ -1088,23 +1088,16 @@ select option{background:white;}
       </div>
       <div style="margin-bottom:2rem;">
         <h2 style="font-size:1.5rem;font-weight:600;color:#2c3435;margin-bottom:4px;">Bem-vindo de volta</h2>
-        <p style="color:#596061;font-size:0.875rem;">Selecione seu perfil para continuar</p>
+        <p style="color:#596061;font-size:0.875rem;">Entre com seu e-mail e senha</p>
       </div>
-      <!-- Profile grid -->
-      <div id="login-profiles" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem;"></div>
-      <!-- Enter button -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <button class="login-enter-btn" id="login-enter-btn" onclick="doLogin()" disabled
-          style="width:100%;padding:16px;background:linear-gradient(135deg,#3b675c 0%,#2f5b50 100%);color:#e3fff5;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 20px rgba(59,103,92,0.2);font-family:var(--font);opacity:0.5;transition:all .2s;">
-          Entrar no workspace
-          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
-        </button>
-        <button class="login-new-btn" onclick="loginAddUser()"
-          style="width:100%;padding:12px;background:transparent;color:#3b675c;border:2px dashed rgba(172,179,180,0.4);border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font);transition:all .2s;">
-          <span class="material-symbols-outlined" style="font-size:16px;">person_add</span>
-          Adicionar novo usuário
-        </button>
-      </div>
+      <form onsubmit="doLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="email" id="login-email" placeholder="E-mail" autocomplete="username" required style="width:100%;padding:14px;border:1px solid #dfe1e6;border-radius:12px;font-size:16px;font-family:var(--font);"/>
+        <input type="password" id="login-password" placeholder="Senha" autocomplete="current-password" style="width:100%;padding:14px;border:1px solid #dfe1e6;border-radius:12px;font-size:16px;font-family:var(--font);"/>
+        <div id="login-msg" role="status" style="font-size:13px;color:#596061;min-height:18px;"></div>
+        <button type="submit" class="login-enter-btn" id="login-enter-btn"
+          style="width:100%;padding:16px;background:linear-gradient(135deg,#3b675c 0%,#2f5b50 100%);color:#e3fff5;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;">Entrar no workspace</button>
+        <button type="button" onclick="resetPassword()" style="background:none;border:none;color:#3b675c;font-size:13px;cursor:pointer;font-family:var(--font);">Criar ou redefinir senha</button>
+      </form>
       <div style="margin-top:2rem;display:flex;justify-content:center;gap:24px;">
         <span style="font-size:10px;font-weight:700;color:#757c7d;letter-spacing:0.1em;text-transform:uppercase;">Planeja v3.0</span>
         <span style="font-size:10px;font-weight:700;color:#acb3b4;letter-spacing:0.1em;text-transform:uppercase;">Carreira &amp; Prosa Company</span>
@@ -1489,6 +1482,7 @@ select option{background:white;}
 <!-- FIREBASE SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, getDoc, getDocs, onSnapshot, deleteDoc, updateDoc, arrayUnion, arrayRemove, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1503,6 +1497,9 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
+auth.languageCode = 'pt-BR';
+let isAdminSession = false;
 
 // ── CONSTANTS ──
 const PRIO_LABEL = {alta:'Alta',media:'Média',baixa:'Baixa'};
@@ -1591,6 +1588,7 @@ async function compressPhoto(dataUrl, maxSize=80){
 }
 
 async function saveMembers(){
+  if(!isAdminSession) return;
   try{
     setSyncDot('syncing');
     // Compress photos before saving to Firestore
@@ -1602,6 +1600,10 @@ async function saveMembers(){
       }))
     );
     await setDoc(doc(db,'app_config','members'),{profiles:profilesForFirestore,admins:APP_ADMINS,updatedAt:serverTimestamp()});
+    for(const p of profilesForFirestore){
+      const email=(p.email||'').trim().toLowerCase();
+      if(email) await setDoc(doc(db,'users',email),{name:p.name,photo:p.photo||''});
+    }
     localStorage.setItem('planeja_members',JSON.stringify(memberProfiles));
     setSyncDot('ok');
   }catch(e){
@@ -1631,9 +1633,6 @@ async function loadMembers(){
         };
       });
       // Add any local-only profiles not yet in Firestore
-      localProfiles.forEach(lp=>{
-        if(!memberProfiles.find(x=>x.name===lp.name)) memberProfiles.push(lp);
-      });
       localStorage.setItem('planeja_members',JSON.stringify(memberProfiles));
     }
   }catch(e){console.error('loadMembers Firestore error:',e);}
@@ -2290,7 +2289,7 @@ function sendMentionEmail(toEmail,toName,msgText,cardTitle,cardId,boardId){
   if(!gClientId)return;
   const doSend=()=>{
     const subject=`Você foi mencionado em: ${cardTitle}`;
-    const cardLink=`https://planeja-app.pages.dev#board=${boardId}&card=${cardId}`;
+    const cardLink=`${location.origin}${location.pathname}#board=${boardId}&card=${cardId}`;
     const htmlBody=`
 <!DOCTYPE html>
 <html>
@@ -2399,7 +2398,7 @@ function doCreateEvent(card){
   const dt=card.date+'T'+(card.time||'09:00')+':00';
   const [h,m]=(card.time||'09:00').split(':').map(Number);
   const endT=String(h+1).padStart(2,'0')+':'+String(m).padStart(2,'0');
-  const cardLink=`https://planeja-app.pages.dev#board=${currentBoardId}&card=${card.id}`;
+  const cardLink=`${location.origin}${location.pathname}#board=${currentBoardId}&card=${card.id}`;
   const memberNames=(card.members||[]).join(', ')||'Nenhum';
   const desc=[
     `📋 Card: ${card.title}`,
@@ -2555,7 +2554,13 @@ function removeMemberProfile(i){
   memberProfilesDraft.splice(i,1);
   renderMembersGrid();
 }async function saveMemberProfiles(){
-  memberProfiles = memberProfilesDraft.filter(p => p.name.trim() !== '').map(p => ({...p}));
+  if(!isAppAdmin()) return;
+  const next = memberProfilesDraft.filter(p => p.name.trim() !== '').map(p => ({...p, name:p.name.trim(), email:(p.email||'').trim().toLowerCase()}));
+  const names = next.map(p=>p.name.toLowerCase()), emails = next.map(p=>p.email).filter(Boolean);
+  if(new Set(names).size!==names.length || new Set(emails).size!==emails.length){ showToast('Há nome ou e-mail repetido.'); return; }
+  const removed = memberProfiles.map(p=>(p.email||'').toLowerCase()).filter(e=>e && !emails.includes(e));
+  try{ for(const e of removed) await deleteDoc(doc(db,'users',e)); }catch(e){ console.error(e); showToast('Erro ao remover acesso.'); return; }
+  memberProfiles = next;
   // Save to localStorage immediately so it persists even if Firestore fails
   localStorage.setItem('planeja_members',JSON.stringify(memberProfiles));
   closeMembersModal();
@@ -2599,34 +2604,80 @@ function openBoardModal(){document.getElementById('bm-name').value='';document.g
 function closeBoardModal(){document.getElementById('board-modal-overlay').classList.remove('open');}
 
 // ── LOGIN ──
-function renderLoginProfiles(){
-  const el=document.getElementById('login-profiles');
-  if(!memberProfiles.length){el.innerHTML='<div style="font-size:13px;color:#5e6c84;text-align:center;padding:16px 0;">Nenhum usuário ainda.<br>Clique em "Adicionar novo usuário".</div>';return;}
-  el.innerHTML=memberProfiles.map(p=>{
-    const selected=selectedLoginProfile===p.name;
-    const av=p.photo?`<img class="login-av" src="${p.photo}" style="object-fit:cover;"/>`:`<div class="login-av" style="background:${avBg(p.name)}">${initials(p.name)}</div>`;
-    return `<button class="login-profile ${selected?'selected':''}" onclick="selectLoginProfile('${p.name}')">
-      ${av}<div style="flex:1;text-align:left;"><div class="login-profile-name">${p.name}</div><div class="login-profile-sub">${p.email||'Sem e-mail'}</div></div>
-      ${selected?`<div class="login-check"><svg viewBox="0 0 12 10" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M1 5l3 3 7-7"/></svg></div>`:''}
-    </button>`;
-  }).join('');
+function loginMsg(t){const el=document.getElementById('login-msg');if(el)el.textContent=t;}
+async function doLogin(e){
+  if(e) e.preventDefault();
+  const email=document.getElementById('login-email').value.trim().toLowerCase();
+  const password=document.getElementById('login-password').value;
+  if(!email||!password){loginMsg('Preencha e-mail e senha.');return;}
+  loginMsg('Entrando...');
+  try{
+    await setPersistence(auth,browserSessionPersistence);
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(err){console.warn(err.code);loginMsg('Não foi possível entrar. Confira e-mail e senha.');}
 }
-function selectLoginProfile(name){
-  selectedLoginProfile=name;
-  const btn=document.getElementById('login-enter-btn');
-  if(btn){btn.disabled=false;btn.style.opacity='1';}
-  renderLoginProfiles();
+async function resetPassword(){
+  const email=document.getElementById('login-email').value.trim().toLowerCase();
+  if(!email){loginMsg('Digite seu e-mail e clique de novo.');return;}
+  try{ await sendPasswordResetEmail(auth,email); }catch(err){console.warn(err.code);}
+  loginMsg('Se o e-mail estiver cadastrado, você receberá um link. Veja também o spam.');
 }
-async function doLogin(){
-  if(!selectedLoginProfile)return;
-  currentUser=selectedLoginProfile;
-  sessionStorage.setItem('planeja_user',currentUser);
+// Descobre o perfil da pessoa autenticada. Só administradores conseguem ler app_config (regras do banco).
+async function loadSession(user){
+  const email=user.email.toLowerCase();
+  const userRef=doc(db,'users',email);
+  let config=null;
+  try{ config=await getDoc(doc(db,'app_config','members')); isAdminSession=true; }
+  catch(e){ if(e.code!=='permission-denied') throw e; isAdminSession=false; }
+  const own=await getDoc(userRef);
+  if(!isAdminSession){
+    localStorage.removeItem('planeja_members');
+    if(!own.exists()) return false;
+    currentUser=own.data().name;
+    memberProfiles=[{name:currentUser,email,photo:own.data().photo||''}];
+    setAppAdmins([]);
+    return true;
+  }
+  await loadMembers();
+  setAppAdmins(config.data()?.admins);
+  let profile=memberProfiles.find(p=>(p.email||'').toLowerCase()===email);
+  let name=own.exists()?own.data().name:profile?.name;
+  if(!name){
+    // Primeiro acesso de um administrador: ligar o e-mail a um perfil que já existe
+    const names=memberProfiles.map(p=>p.name);
+    const answer=(prompt('Qual é o seu nome de perfil no Planeja? Escreva exatamente como aparece.\n\nPerfis atuais: '+(names.join(', ')||'nenhum'))||'').trim();
+    if(!answer) return false;
+    name=names.find(n=>n.toLowerCase()===answer.toLowerCase());
+    if(!name){
+      if(!confirm('Criar um perfil novo chamado "'+answer+'"?')) return false;
+      name=answer;
+    }
+  }
+  profile=memberProfiles.find(p=>p.name===name);
+  if(!profile){profile={name,email,photo:''};memberProfiles.push(profile);}
+  profile.email=email;
+  const firstAccess=!own.exists();
+  currentUser=name;
+  if(!APP_ADMINS.includes(name)) APP_ADMINS.push(name);
+  if(firstAccess) await saveMembers();
+  return true;
+}
+async function enterApp(user){
+  loginMsg('Carregando...');
+  try{
+    if(!(await loadSession(user))){
+      await signOut(auth);
+      loginMsg('Este acesso ainda não foi liberado. Fale com a equipe Prosa.');
+      return;
+    }
+  }catch(e){console.error(e);await signOut(auth);loginMsg('Erro ao carregar. Tente novamente.');return;}
+  loginMsg('');
+  document.getElementById('login-password').value='';
   updateHeaderUser();
   document.getElementById('login-screen').classList.remove('active');
   renderSidebar();
   await loadBoards();
-  await initAdminsIfEmpty();
-  await switchBoardView('mine');
+  await switchBoardView(!isAdminSession && !myBoards.length && sharedBoards.length ? 'shared' : 'mine');
 }
 function updateHeaderUser(){
   if(!currentUser)return;
@@ -2634,38 +2685,9 @@ function updateHeaderUser(){
   const av=photo?`<img src="${photo}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.5);" />`:`<div style="width:28px;height:28px;border-radius:50%;background:${avBg(currentUser)};color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.5);">${initials(currentUser)}</div>`;
   // header-user handled by sidebar now
 }
-function logoutUser(){
-  currentUser=null;
-  selectedLoginProfile=null;
-  myBoards=[];
-  sharedBoards=[];
-  sessionStorage.removeItem('planeja_user');
-  if(boardUnsubscribe){boardUnsubscribe();boardUnsubscribe=null;}
-  currentBoardId=null;
-  // Hide board area, show board list
-  const boardArea = document.getElementById('active-board-area');
-  const boardList = document.getElementById('board-list-wrap');
-  if(boardArea) boardArea.style.display='none';
-  if(boardList) boardList.style.display='block';
-  // Show login
-  const login = document.getElementById('login-screen');
-  if(login) login.classList.add('active');
-  renderLoginProfiles();
-  renderSidebar();
-}
-function loginAddUser(){
-  document.getElementById('login-screen').classList.remove('active');
- memberProfilesDraft = memberProfiles.map(p => ({...p}));
-memberProfilesDraft.push({name:'',email:'',photo:''});
-  renderMembersGrid();document.getElementById('members-overlay').classList.add('open');
-  window._afterSaveMembers=()=>{
-    // Re-read from localStorage (guaranteed to have the just-saved data)
-    try{ memberProfiles=JSON.parse(localStorage.getItem('planeja_members')||'[]'); }catch(e){}
-    renderLoginProfiles();
-    document.getElementById('login-screen').classList.add('active');
-    renderSidebar();
-    showToast('Usuário cadastrado! Selecione seu perfil.');
-  };
+async function logoutUser(){
+  await signOut(auth);
+  location.reload(); // limpa da tela e da memória os dados de quem saiu
 }
 
 // ── BOARD VIEW SWITCH ──
@@ -4200,43 +4222,14 @@ async function duplicateBoard(boardId){
 // ── ADMIN CHECK ──
 // Admin = first registered member (created the team profile)
 function isAppAdmin(){
-  if(!currentUser) return false;
-  if(APP_ADMINS.length > 0) return APP_ADMINS.includes(currentUser);
-  // Fallback: first member is admin
-  if(memberProfiles.length > 0) return memberProfiles[0].name === currentUser;
-  return false;
+  return !!currentUser && isAdminSession; // definido pelas regras do Firebase
 }
-
 
 // ── ADMIN MANAGEMENT ──
-async function initAdminsIfEmpty(){
-  // If no admins defined yet, make the first member an admin
-  // This runs once when the app is first set up
-  if(APP_ADMINS.length === 0 && memberProfiles.length > 0){
-    APP_ADMINS.push(memberProfiles[0].name);
-    // Save to Firestore
-    try {
-      await updateDoc(doc(db,'app_config','members'), {admins: APP_ADMINS});
-    } catch(e) {
-      try { await setDoc(doc(db,'app_config','members'), {admins: APP_ADMINS}, {merge:true}); } catch(e2){}
-    }
-  }
-}
+async function initAdminsIfEmpty(){}
 
-async function toggleAdminStatus(memberName){
-  if(!isAppAdmin()) return;
-  if(APP_ADMINS.includes(memberName)){
-    // Remove admin (but keep at least 1)
-    if(APP_ADMINS.length <= 1){ showToast('Deve haver pelo menos 1 administrador.'); return; }
-    APP_ADMINS.splice(APP_ADMINS.indexOf(memberName), 1);
-  } else {
-    APP_ADMINS.push(memberName);
-  }
-  try {
-    await updateDoc(doc(db,'app_config','members'), {admins: APP_ADMINS});
-    renderMembersGrid();
-    showToast(APP_ADMINS.includes(memberName) ? memberName + ' agora é administrador!' : memberName + ' não é mais administrador.');
-  } catch(e){ showToast('Erro ao atualizar permissões.'); }
+async function toggleAdminStatus(){
+  showToast('Administradores são definidos nas regras do Firebase.');
 }
 
 
@@ -4325,7 +4318,7 @@ Object.assign(window,{
   gcalLogin,syncGcal,showGcalHelp,closeGcalModal,saveClientId,updateGcalBadge,addCurrentCardToCal,
   showSettings,closeSettings,saveSettings,pickColor,
   showMembersModal,closeMembersModal,saveMemberProfiles,addMemberProfile,removeMemberProfile,handlePhoto,updateMemberAv,
-  doLogin,logoutUser,loginAddUser,selectLoginProfile,
+  doLogin,logoutUser,resetPassword,
   switchBoardView,openBoardModal,closeBoardModal,createBoard,deleteBoard,openBoard,closeBoard,
   openShareModal,closeShareModal,saveSharing,toggleShare,
   onCardDragStart,onCardDragEnd,onColDragOver,onColDrop,onColDragStart,onColDragEnd,
@@ -4534,58 +4527,21 @@ function loadBoardTheme(boardId){
 }
 
 // ── INIT ──
-async function init(){
-  // Load members with a 5s timeout so loading never gets stuck
-  try {
-    await Promise.race([
-      loadMembers(),
-      new Promise((_,reject) => setTimeout(()=>reject(new Error('timeout')), 3000))
-    ]);
-  } catch(e) {
-    console.warn('loadMembers timed out or failed, using localStorage fallback:', e);
-    // Fallback: load from localStorage
-    const local = localStorage.getItem('planeja_members');
-    if(local){ try{ memberProfiles = JSON.parse(local); }catch(e2){} }
-  }
-  // Always hide loading screen and show login
-  const ls = document.getElementById('loading-screen');
-  ls.classList.add('hidden');
-  ls.style.display = 'none';
-  const savedUser = sessionStorage.getItem('planeja_user');
-  if(savedUser){
-    // Auto-login with saved session (even if memberProfiles not loaded yet)
-    selectedLoginProfile = savedUser;
-    currentUser = savedUser;
-    await doLogin();
-  } else {
-    renderLoginProfiles();
+function hideLoading(){const ls=document.getElementById('loading-screen');if(ls){ls.classList.add('hidden');ls.style.display='none';}}
+sessionStorage.removeItem('planeja_user');
+let entered=false;
+onAuthStateChanged(auth, async user=>{
+  hideLoading();
+  if(user && !entered){
+    entered=true;
+    document.getElementById('login-screen').classList.add('active');
+    await enterApp(user);
+    renderSidebar();
+  }else if(!user){
+    entered=false;
+    currentUser=null;
     document.getElementById('login-screen').classList.add('active');
   }
-  renderSidebar();
-  updateGcalBadge();
-}
-// Hard fallback: if ANYTHING hangs, force show login after 10s
-const _loadingFallback = setTimeout(()=>{
-  const ls = document.getElementById('loading-screen');
-  const login = document.getElementById('login-screen');
-  if(ls && ls.style.display !== 'none'){
-    console.warn('Loading fallback triggered — forcing login screen');
-    ls.classList.add('hidden'); ls.style.display='none';
-    if(login){ login.classList.add('active'); }
-    try{ renderLoginProfiles(); }catch(e){}
-  }
-}, 6000); // 6 seconds max
-
-init().then(()=>{
-  clearTimeout(_loadingFallback);
-}).catch(e => {
-  clearTimeout(_loadingFallback);
-  console.error('init() failed:', e);
-  const ls = document.getElementById('loading-screen');
-  if(ls){ ls.classList.add('hidden'); ls.style.display='none'; }
-  const login = document.getElementById('login-screen');
-  if(login){ login.classList.add('active'); }
-  try{ renderLoginProfiles(); }catch(e2){}
 });
 </script>
 
