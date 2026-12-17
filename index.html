@@ -1562,7 +1562,14 @@ function memberEmail(name){const p=memberProfiles.find(x=>x.name.toLowerCase()==
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
 function setSyncDot(state){const d=document.getElementById('sync-dot');d.className='sync-dot'+(state==='syncing'?' syncing':state==='error'?' error':'');}
 
+// Para quem não é administrador, outros perfis não aparecem em lugar nenhum da tela.
+const COACH_LABEL = 'Equipe Prosa';
+function canSee(name){ return isAdminSession || name === currentUser; }
+function shownName(name){ return !name || canSee(name) ? (name||'') : COACH_LABEL; }
+function hideNames(text){ return isAdminSession ? text : text.replace(/@([^\s@,.;:!?]+)/g,(m,n)=>n===(currentUser||'').split(' ')[0]?m:'@'+COACH_LABEL); }
+
 function avatarHtml(m,size=24){
+  if(!canSee(m)) return '';
   const photo=memberPhoto(m);
   const ml=size===24?'margin-left:-4px':'margin-left:0';
   if(photo)return`<img class="av" src="${photo}" title="${m}" style="width:${size}px;height:${size}px;object-fit:cover;border:2px solid white;border-radius:50%;${ml};flex-shrink:0;"/>`;
@@ -1773,9 +1780,10 @@ function openBoard(id){
     badgeEl.style.color = board.type === 'shared' ? '#37546f' : '#505d3c';
   }
   // Render member avatars in board header
+  const membersBarEl = document.getElementById('board-members-bar');
   if(membersBarEl){
-    const boardMembers = (board.members || []).slice(0,6);
-    const extra = (board.members||[]).length - 6;
+    const boardMembers = (board.members || []).filter(canSee).slice(0,6);
+    const extra = (board.members||[]).filter(canSee).length - 6;
     membersBarEl.innerHTML = boardMembers.map(name=>{
       const photo = memberPhoto(name);
       return photo
@@ -1911,7 +1919,7 @@ function renderBoardList(){
         <h3 style="font-size:1.125rem;font-weight:700;color:#2c3435;letter-spacing:-0.02em;margin-bottom:6px;">${b.name}</h3>
         <p style="font-size:13px;color:#596061;line-height:1.5;margin-bottom:20px;">${b.type==='shared'?'Board compartilhado com a equipe.':'Board pessoal.'}</p>
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:11px;color:#757c7d;font-weight:500;">${(b.members||[]).length} membro(s)</span>
+          <span style="font-size:11px;color:#757c7d;font-weight:500;">${(b.members||[]).filter(canSee).length} membro(s)</span>
           ${b.type==='shared'?`<button onclick="event.stopPropagation();openShareModal('${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#3b675c;font-weight:600;font-family:var(--font);">Gerir acesso</button>`:''}
         </div>
       </div>`).join('')}
@@ -2011,6 +2019,7 @@ function renderBoard(){
           <button class="col-icon-btn" onclick="deleteCol('${col.id}')" style="color:#eb5a46;" title="×">×</button>
         </div>
       </div>
+      ${col.sub?`<div style="font-size:12px;color:#596061;margin:0 4px 8px;">${col.sub}</div>`:''}
       ${cc.length===0?'<div class="empty">Sem tarefas aqui</div>':''}
       ${cc.map(card=>{
         const ov=isOverdue(card.date,card.col);
@@ -2185,6 +2194,7 @@ function addMember(){const inp=document.getElementById('m-member');const v=inp.v
 function removeMember(i){modalMembers.splice(i,1);renderChips();renderMemberPicker();}
 function renderChips(){
   document.getElementById('m-chips').innerHTML=modalMembers.map((m,i)=>{
+    if(!canSee(m)) return '';
     const photo=memberPhoto(m);
     const av=photo?`<img src="${photo}" style="width:16px;height:16px;border-radius:50%;object-fit:cover;margin-right:2px;"/>`:
       `<div style="width:16px;height:16px;border-radius:50%;background:${avBg(m)};display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:white;margin-right:2px;flex-shrink:0;">${initials(m)}</div>`;
@@ -2235,15 +2245,16 @@ function renderChatMessages(){
   const el=document.getElementById('chat-messages');
   if(msgs.length===0){el.innerHTML='<div class="chat-empty">Nenhuma mensagem ainda.<br>Use @nome para mencionar alguém.</div>';return;}
   el.innerHTML=msgs.map(msg=>{
-    const photo=memberPhoto(msg.author);
-    const avHtml=photo?`<img class="chat-msg-av" src="${photo}" style="width:24px;height:24px;object-fit:cover;border-radius:50%;"/>`:`<div class="chat-msg-av" style="background:${avBg(msg.author)}">${initials(msg.author)}</div>`;
-    const bodyHtml=msg.text.replace(/@([\w\sÀ-ú]+?)(?=\s|$|[^\wÀ-ú\s])/g,'<span class="mention">@$1</span>');
+    const author=shownName(msg.author);
+    const photo=memberPhoto(author);
+    const avHtml=photo?`<img class="chat-msg-av" src="${photo}" style="width:24px;height:24px;object-fit:cover;border-radius:50%;"/>`:`<div class="chat-msg-av" style="background:${avBg(author)}">${initials(author)}</div>`;
+    const bodyHtml=hideNames(msg.text||'').replace(/@([\w\sÀ-ú]+?)(?=\s|$|[^\wÀ-ú\s])/g,'<span class="mention">@$1</span>');
     const attachHtml=(msg.attachments||[]).map(a=>{
       if(a.type&&a.type.startsWith('image/'))return`<div class="chat-msg-attach"><img src="${a.data}" alt="${a.name}" onclick="window.open('${a.data}')" style="max-width:200px;border-radius:4px;cursor:pointer;display:block;"/></div>`;
       if(a.type&&a.type.startsWith('audio/'))return`<div class="chat-msg-attach"><div class="audio-player"><audio controls src="${a.data}" style="height:30px;width:160px;"></audio></div></div>`;
       return`<div class="chat-msg-attach"><a class="file-attach" href="${a.data}" download="${a.name}"><div class="attach-icon ${fileIcon(a.name).cls}" style="width:24px;height:24px;font-size:9px;">${fileIcon(a.name).label}</div><div><div class="file-attach-name">${a.name}</div><div class="file-attach-size">${fmtSize(a.size)}</div></div></a></div>`;
     }).join('');
-    return `<div class="chat-msg"><div class="chat-msg-header">${avHtml}<span class="chat-msg-name">${msg.author}</span><span class="chat-msg-time">${msg.time}</span></div>${msg.text?`<div class="chat-msg-body">${bodyHtml}</div>`:''}${attachHtml?`<div class="chat-msg-attachments">${attachHtml}</div>`:''}</div>`;
+    return `<div class="chat-msg"><div class="chat-msg-header">${avHtml}<span class="chat-msg-name">${author}</span><span class="chat-msg-time">${msg.time}</span></div>${msg.text?`<div class="chat-msg-body">${bodyHtml}</div>`:''}${attachHtml?`<div class="chat-msg-attachments">${attachHtml}</div>`:''}</div>`;
   }).join('');
   el.scrollTop=el.scrollHeight;
 }
@@ -2366,6 +2377,7 @@ function gcalLogin(){
 // ── GOOGLE CALENDAR ──
 function updateGcalBadge(){
   const dot=document.getElementById('gcal-dot'),lbl=document.getElementById('gcal-label');
+  if(!dot||!lbl) return;
   if(gAccessToken){dot.classList.remove('off');lbl.textContent='Cal: conectado';}
   else if(gClientId){dot.classList.remove('off');dot.style.background='var(--orange)';lbl.textContent='Cal: fazer login';}
   else{dot.classList.add('off');lbl.textContent='Configurar Cal';}
@@ -2659,8 +2671,61 @@ async function loadSession(user){
   const firstAccess=!own.exists();
   currentUser=name;
   if(!APP_ADMINS.includes(name)) APP_ADMINS.push(name);
-  if(firstAccess) await saveMembers();
+  const pending = memberProfiles.some(p=>RENAMES[p.name]) || APP_ADMINS.some(n=>RENAMES[n]);
+  if(pending) await renameProfiles();
+  else if(firstAccess) await saveMembers();
   return true;
+}
+// Troca de nomes de perfil. Roda só na sessão de um administrador e não faz nada depois de concluída.
+const RENAMES = {Caco:'Cassio', Fefo:'Felipe'};
+const newName = n => RENAMES[n] || n;
+async function renameProfiles(){
+  const boards = await getDocs(collection(db,'boards'));
+  for(const b of boards.docs){
+    const data = b.data();
+    const cardsSnap = await getDocs(collection(db,'boards',b.id,'cards'));
+    for(const c of cardsSnap.docs){
+      const card = c.data(), change = {};
+      if(card.members) change.members = card.members.map(newName);
+      if(card.createdBy) change.createdBy = newName(card.createdBy);
+      if(card.deletedBy) change.deletedBy = newName(card.deletedBy);
+      if(card.chat) change.chat = card.chat.map(m=>({...m, author:newName(m.author),
+        text:(m.text||'').replace(/@(Caco|Fefo)(?![A-Za-zÀ-ú])/g,(x,n)=>'@'+RENAMES[n])}));
+      if(Object.keys(change).some(k=>JSON.stringify(change[k])!==JSON.stringify(card[k]))) await updateDoc(c.ref, change);
+    }
+    const change = {owner:newName(data.owner), members:(data.members||[]).map(newName)};
+    if(change.owner!==data.owner || JSON.stringify(change.members)!==JSON.stringify(data.members||[])) await updateDoc(b.ref, change);
+  }
+  memberProfiles = memberProfiles.map(p=>({...p, name:newName(p.name)}));
+  const admins = [...new Set(APP_ADMINS.map(newName))];
+  setAppAdmins(admins);
+  currentUser = newName(currentUser);
+  await saveMembers(); // grava a lista por último: se algo falhar antes, roda de novo no próximo acesso
+}
+async function setupFirstCoachee(){
+  const flag = doc(db,'app_config','setup_deivison');
+  if((await getDoc(flag)).exists()) return;
+  const email='deivison.batista@eldoradobrasil.com.br';
+  let p = memberProfiles.find(x=>(x.email||'').toLowerCase()===email);
+  if(!p){ p={name:'Deivison',email,photo:''}; memberProfiles.push(p); }
+  await saveMembers();
+  const columns = [
+    ['pendente','A planejar','Objetivos e prioridades','Visão estratégica'],
+    ['col_experimentar','A experimentar','Ações combinadas','Negociar prioridades'],
+    ['andamento','Em andamento','Prática na rotina','Testar nova abordagem'],
+    ['col_reflexao','Em reflexão','Aprendizados','O que funcionou?'],
+    ['concluido','Concluído','Evidências','Registrar evolução'],
+  ];
+  const boardId='board_deivison';
+  const team=[...new Set([currentUser, ...APP_ADMINS, p.name])];
+  await setDoc(doc(db,'boards',boardId),{name:'Minha jornada',type:'shared',owner:currentUser,members:team,
+    cols:columns.map(([id,label,sub])=>({id,label,sub})),works:[],createdAt:serverTimestamp()});
+  for(let i=0;i<columns.length;i++){
+    const id=String(Date.now()+i);
+    await setDoc(doc(db,'boards',boardId,'cards',id),{id,title:columns[i][3],col:columns[i][0],work:'',prio:'media',date:'',time:'',
+      members:[p.name],chat:[],todos:[],attachments:[],labels:[],color:null,createdBy:currentUser,updatedAt:Date.now()});
+  }
+  await setDoc(flag,{done:true});
 }
 async function enterApp(user){
   loginMsg('Carregando...');
@@ -2671,6 +2736,7 @@ async function enterApp(user){
       return;
     }
   }catch(e){console.error(e);await signOut(auth);loginMsg('Erro ao carregar. Tente novamente.');return;}
+  if(isAdminSession){ try{ await setupFirstCoachee(); }catch(e){ console.error(e); showToast('Não foi possível criar o quadro do Deivison.'); } }
   loginMsg('');
   document.getElementById('login-password').value='';
   updateHeaderUser();
@@ -2920,7 +2986,7 @@ function renderTimeline(){
   withDate.forEach(c=>(c.members||[]).forEach(m=>membersWithCards.add(m)));
   noDate.forEach(c=>(c.members||[]).forEach(m=>membersWithCards.add(m)));
   // Also add unassigned row if there are cards with no members
-  const unassignedCards = withDate.filter(c=>!(c.members||[]).length);
+  const unassignedCards = withDate.filter(c=>!(c.members||[]).filter(canSee).length);
 
   const memberRows = memberProfiles.filter(p=>membersWithCards.has(p.name)||membersWithCards.size===0);
   // If no profiles, show grouped by col
@@ -3666,7 +3732,7 @@ function showTrash(){
       <div class="trash-item">
         <div style="flex:1;">
           <div class="trash-item-title">${c.title}</div>
-          <div class="trash-item-meta">${c.deletedBy||''}  •  ${new Date(c.deletedAt).toLocaleDateString('pt-BR')}</div>
+          <div class="trash-item-meta">${shownName(c.deletedBy)}  •  ${new Date(c.deletedAt).toLocaleDateString('pt-BR')}</div>
         </div>
         <button class="trash-restore-btn" onclick="restoreCard(${i})">Restaurar</button>
       </div>`).join('');
@@ -3933,7 +3999,7 @@ function exportRoadmapPDF(){
   // Get members with cards in range
   const membersWithCards = new Set();
   withDate.forEach(c=>(c.members||[]).forEach(m=>membersWithCards.add(m)));
-  const unassigned = withDate.filter(c=>!(c.members||[]).length);
+  const unassigned = withDate.filter(c=>!(c.members||[]).filter(canSee).length);
   let memberRows = memberProfiles.filter(p=>membersWithCards.has(p.name));
   if(!memberRows.length) memberRows = [{name:'Geral',photo:null}];
 
